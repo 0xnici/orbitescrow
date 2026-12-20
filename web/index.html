@@ -29,7 +29,7 @@ nav{display:flex;align-items:center;gap:22px;padding:20px 0;flex-wrap:wrap}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--mut);font-size:17.5px;line-height:1.65;max-width:560px}
 .cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.orbit{position:relative;height:340px}
+.orbit{position:relative;height:380px}
 .ring{position:absolute;inset:0;margin:auto;border:1px solid #ffffff1c;border-radius:50%}
 .r1{width:320px;height:320px}.r2{width:228px;height:228px;border-style:dashed}.r3{width:140px;height:140px}
 .core{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#9fd8ff,#3478F6 55%,#16243A);display:grid;place-items:center;font-weight:800;box-shadow:0 0 70px #3478f666}
@@ -152,7 +152,28 @@ h2{line-height:1.2}
       <p class="small mut" style="margin-top:16px">Secure work. Lock funds. Deliver proof. Release payment.
       Demo mode is clearly labeled; no funds move in this preview.</p>
     </div>
-    <div class="orbit" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="orbit" aria-hidden="true">
+    <svg viewBox="0 0 520 380" style="width:100%;height:100%">
+      <defs>
+        <radialGradient id="neb" cx="80%" cy="10%" r="70%"><stop offset="0%" stop-color="#8667FF" stop-opacity=".45"/><stop offset="100%" stop-color="#8667FF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="core" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#c9b8ff"/><stop offset="55%" stop-color="#6d4df0"/><stop offset="100%" stop-color="#1b1040"/></radialGradient>
+      </defs>
+      <rect width="520" height="380" fill="url(#neb)"/>
+      <g fill="#ffffff"><circle cx="40" cy="60" r="1.2" opacity=".7"/><circle cx="120" cy="30" r="1" opacity=".5"/><circle cx="210" cy="80" r="1.3" opacity=".8"/><circle cx="330" cy="40" r="1" opacity=".6"/><circle cx="460" cy="90" r="1.2" opacity=".7"/><circle cx="70" cy="300" r="1" opacity=".5"/><circle cx="180" cy="340" r="1.2" opacity=".6"/><circle cx="420" cy="320" r="1" opacity=".5"/><circle cx="490" cy="220" r="1.3" opacity=".7"/><circle cx="30" cy="190" r="1" opacity=".6"/></g>
+      <ellipse cx="300" cy="190" rx="215" ry="74" fill="none" stroke="#ffffff33" stroke-dasharray="3 6" transform="rotate(-14 300 190)"/>
+      <ellipse cx="300" cy="190" rx="128" ry="168" fill="none" stroke="#8667ff66" transform="rotate(18 300 190)"/>
+      <ellipse cx="300" cy="190" rx="86" ry="86" fill="none" stroke="#ffffff22"/>
+      <circle cx="300" cy="190" r="34" fill="url(#core)"/>
+      <text x="300" y="196" text-anchor="middle" fill="#fff" font-size="15" font-weight="800" font-family="Inter,sans-serif">XLM</text>
+      <g font-family="Inter,sans-serif" font-size="11" font-weight="700">
+        <rect x="86" y="118" width="34" height="34" rx="10" fill="#6d4df0"/><text x="103" y="140" text-anchor="middle" fill="#fff">◉</text>
+        <rect x="392" y="34" width="34" height="34" rx="10" fill="#6d4df0"/><text x="409" y="56" text-anchor="middle" fill="#fff">◆</text>
+        <rect x="452" y="196" width="34" height="34" rx="10" fill="#3478F6"/><text x="469" y="218" text-anchor="middle" fill="#fff">≡</text>
+        <rect x="238" y="316" width="34" height="34" rx="10" fill="#6d4df0"/><text x="255" y="338" text-anchor="middle" fill="#fff">⬡</text>
+        <rect x="196" y="66" width="30" height="30" rx="9" fill="#101A2B" stroke="#ffffff2a"/><text x="211" y="86" text-anchor="middle" fill="#9AAAC0">✦</text>
+        <rect x="404" y="262" width="30" height="30" rx="9" fill="#101A2B" stroke="#ffffff2a"/><text x="419" y="282" text-anchor="middle" fill="#9AAAC0">⇄</text>
+      </g>
+    </svg></div>
     <div class="core">XLM</div><span class="sat s1"></span><span class="sat s2"></span><span class="sat s3"></span></div>
   </header>
 
