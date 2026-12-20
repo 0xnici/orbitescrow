@@ -77,6 +77,32 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 .view{display:none}.view.on{display:block}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:42px}.timeline,.cards{grid-template-columns:1fr 1fr}.appgrid{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}}
 @media(max-width:560px){.timeline,.cards{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}table{font-size:13px}.hide-m{display:none}.orbit{height:280px}.r1{width:260px;height:260px}}
+
+/* refinement pass */
+.lifecycle{display:flex;gap:0;margin:20px 0;flex-wrap:wrap}
+.lc{flex:1;min-width:130px;text-align:center;position:relative;padding-top:26px;color:var(--mut);font-size:12.5px}
+.lc::before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--surface);z-index:1}
+.lc::after{content:'';position:absolute;top:17px;left:calc(-50% + 12px);right:calc(50% + 12px);height:2px;background:var(--line)}
+.lc:first-child::after{display:none}
+.lc.done{color:var(--txt)}.lc.done::before{background:var(--ok);border-color:var(--ok)}
+.lc.now{color:var(--cyan);font-weight:700}.lc.now::before{border-color:var(--cyan);box-shadow:0 0 14px #42d9ff88}
+.copy{background:#ffffff0a;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:3px 9px;font-size:11.5px;margin-left:8px}
+.copy:hover{color:var(--txt)}
+.txsum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.txsum div{background:var(--elev);border:1px solid var(--line);border-radius:14px;padding:14px}
+.txsum span{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.txsum b{font-size:16px;font-variant-numeric:tabular-nums}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--mut)}
+.proofbox{background:#080D19;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+@media(max-width:900px){
+  nav{padding:12px 0;gap:10px}.net{margin-left:0}.badge{padding:5px 10px;font-size:11.5px}
+  #launch{padding:9px 16px}.hero{padding:18px 0 8px;gap:6px}.hero h1{font-size:38px}
+  .lead{font-size:15.5px}.cta{margin-top:18px}.cta .btn{flex:1;text-align:center}
+  .orbit{height:230px;margin-top:2px}.r1{width:220px;height:220px}.r2{width:160px;height:160px}.r3{width:104px;height:104px}.core{width:72px;height:72px;font-size:13px}
+  section{padding:22px 0}.sec-h{font-size:26px}
+  .panel{padding:18px}.txsum{grid-template-columns:1fr 1fr}
+  .side{padding:8px}.side button{padding:9px 12px}
+}
 </style>
 </head>
 <body>
@@ -167,6 +193,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
           <div class="stat"><b>Testnet</b><span>Network · demo balance not shown as real</span></div>
         </div>
         <button class="btn" data-goto="create">+ Create Escrow</button>
+        <div id="dash-summary"></div>
         <h3 style="margin:24px 0 4px">Escrow activity</h3>
         <table><thead><tr><th>Escrow</th><th class="hide-m">Creator</th><th>Amount</th><th>Status</th></tr></thead>
         <tbody id="rows"></tbody></table>
@@ -207,8 +234,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 
       <section class="view panel" id="view-review">
         <h2 style="margin:0">Client review</h2>
-        <p class="small mut" id="review-evidence">No proof submitted yet.</p>
-        <button class="btn" id="r-release" disabled>Approve &amp; release payment (demo)</button>
+        <p class="small mut">Check the delivery, then approve. Release is a contract transaction in production; this preview simulates it.</p>
+        <div id="review-body"><div class="empty">No proof submitted yet. When the creator delivers, the task, proof hash, amount, and deadline appear here.</div></div>
+        <button class="btn" id="r-release" disabled style="font-size:16px;padding:14px 28px">Approve &amp; release payment (demo)</button>
+        <p class="small" id="review-confirm" style="color:var(--ok)"></p>
       </section>
 
       <section class="view panel" id="view-refund">
@@ -249,6 +278,19 @@ function render(){
   $('st-done').textContent=DemoAdapter.escrows.filter(e=>e.status==='Released').length;
   $('st-refund').textContent=DemoAdapter.escrows.filter(e=>e.status==='Refunded').length;
   $('log').textContent=DemoAdapter.log.join('\n')||'Demo ready.';
+  const stage={Funded:0,ProofSubmitted:2,Released:3,Refunded:3};
+  $('dash-summary').innerHTML=current?`
+    <div class="txsum">
+      <div><span>Escrow amount</span><b>${current.amount} XLM</b></div>
+      <div><span>Status</span><b>${current.status}</b></div>
+      <div><span>Deadline</span><b>${current.days} days</b></div>
+      <div><span>Creator</span><b class="mono">${current.creator.slice(0,6)}…${current.creator.slice(-4)}</b></div>
+    </div>
+    <div class="lifecycle">${['Funds locked','Work in progress','Proof submitted','Payment released'].map((t,i)=>
+      `<div class="lc ${i<stage[current.status]||current.status==='Released'&&i<=3?'done':i===stage[current.status]?'now':''}">${t}</div>`).join('')}</div>
+    ${current.proof?`<p class="small mut">Proof hash <span class="mono">${current.proof.slice(0,20)}…</span><button class="copy" data-copy="${current.proof}">Copy</button></p>`:''}`
+    : '<div class="empty">No escrow yet. Create one to see the lifecycle, amount, and parties here.</div>';
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)});
   if(current){
     $('detail-kv').innerHTML=`
       <dt>Escrow</dt><dd>#${current.id} — ${current.title}</dd>
@@ -263,9 +305,18 @@ function render(){
     $('detail-log').textContent=DemoAdapter.log.join('\n');
     $('deliver-req').textContent=`Task: ${current.title}. ${current.desc} Deadline: ${current.days} days.`;
     $('d-submit').disabled=current.status!=='Funded';
-    $('review-evidence').textContent=current.proof
-      ? `Proof hash submitted: ${current.proof}. Approve to release ${current.amount} XLM.`
-      : 'No proof submitted yet.';
+    $('review-body').innerHTML=current.proof?`
+      <div class="txsum">
+        <div><span>Amount</span><b>${current.amount} XLM</b></div>
+        <div><span>Status</span><b>${current.status}</b></div>
+        <div><span>Deadline</span><b>${current.days} days</b></div>
+        <div><span>Escrow</span><b>#${current.id}</b></div>
+      </div>
+      <p class="small"><b>${current.title}</b><br><span class="mut">${current.desc}</span></p>
+      <div class="proofbox"><span class="mut small">SUBMITTED PROOF · SHA-256</span>
+      <div class="mono" style="margin-top:6px">${current.proof}<button class="copy" data-copy="${current.proof}">Copy</button></div>
+      <p class="small mut" style="margin:8px 0 0">Delivery status: proof committed on-chain in production; simulated here.</p></div>`
+      : '<div class="empty">No proof submitted yet. When the creator delivers, the task, proof hash, amount, and deadline appear here.</div>';
     $('r-release').disabled=current.status!=='ProofSubmitted';
     $('rf-btn').disabled=current.status!=='Funded';
     $('refund-text').textContent=current.status==='Funded'
@@ -311,7 +362,7 @@ $('d-submit').onclick=async()=>{
   DemoAdapter.proof(current, await sha(v));
   render(); show('review');
 };
-$('r-release').onclick=()=>{ DemoAdapter.release(current); render(); show('dash'); };
+$('r-release').onclick=()=>{ DemoAdapter.release(current); render(); $('review-confirm').textContent='✓ Payment released in demo mode. In production this is a signed Stellar transaction with an explorer link.'; };
 $('rf-btn').onclick=()=>{ DemoAdapter.refund(current); render(); show('dash'); };
 fetch('deployment.json').then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.contract_id) return;
