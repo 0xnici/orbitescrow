@@ -203,6 +203,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offse
           <div class="stat"><b>Testnet</b><span>Network · demo balance not shown as real</span></div>
         </div>
         <button class="btn" data-goto="create">+ Create Escrow</button>
+        <div class="txsum">
+          <div><span>Mode</span><b>Demo Preview: Not Connected</b></div>
+          <div><span>Network</span><b>Stellar Testnet: not connected</b></div>
+          <div><span>Wallet</span><b>Disconnected (simulated)</b></div>
+          <div><span>Contract</span><b id="contract-state">Not Deployed</b></div>
+        </div>
         <div id="dash-summary"></div>
         <h3 style="margin:24px 0 4px">Escrow activity</h3>
         <table><thead><tr><th>Escrow</th><th class="hide-m">Creator</th><th>Amount</th><th>Status</th></tr></thead>
@@ -269,10 +275,10 @@ const DemoAdapter = {
   escrows: [], log: [],
   create(e){ e.id=this.escrows.length; e.status='Funded'; this.escrows.push(e);
     this.log.push(`create_and_fund -> escrow #${e.id} · ${e.amount} XLM locked (demo)`); return e; },
-  proof(e,hash){ e.proof=hash; e.status='ProofSubmitted';
+  proof(e,hash){ if(e.status!=='Funded') throw new Error('invalid transition'); e.proof=hash; e.status='ProofSubmitted';
     this.log.push(`submit_proof -> sha256 ${hash}`); },
-  release(e){ e.status='Released'; this.log.push(`release -> ${e.amount} XLM to creator (demo)`); },
-  refund(e){ e.status='Refunded'; this.log.push(`refund -> ${e.amount} XLM back to client (demo)`); }
+  release(e){ if(e.status!=='ProofSubmitted') throw new Error('invalid transition'); e.status='Released'; this.log.push(`release -> ${e.amount} XLM to creator (demo)`); },
+  refund(e){ if(e.status!=='Funded') throw new Error('invalid transition'); e.status='Refunded'; this.log.push(`refund -> ${e.amount} XLM back to client (demo)`); }
 };
 const $=id=>document.getElementById(id);
 let current=null;
@@ -380,13 +386,13 @@ $('d-submit').onclick=async()=>{
   current.proofAt=new Date().toLocaleString('en-GB'); DemoAdapter.proof(current, await sha(v));
   render(); show('review');
 };
-$('r-release').onclick=()=>{ DemoAdapter.release(current); render(); $('review-confirm').textContent='✓ Payment released in demo mode. In production this is a signed Stellar transaction with an explorer link.'; };
-$('rf-btn').onclick=()=>{ DemoAdapter.refund(current); render(); show('dash'); };
+$('r-release').onclick=()=>{ if(!confirm(`Release ${current.amount} XLM to the creator? Demo mode: no real funds move.`)) return; DemoAdapter.release(current); render(); $('review-confirm').textContent='✓ Payment released in demo mode. In production this is a signed Stellar transaction with an explorer link.'; };
+$('rf-btn').onclick=()=>{ if(!confirm(`Refund ${current.amount} XLM to the client? Demo mode: no real funds move.`)) return; DemoAdapter.refund(current); render(); show('dash'); };
 fetch('deployment.json').then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.contract_id) return;
   window.__contractId=d.contract_id;
   $('contract-id').innerHTML=`<a href="https://stellar.expert/explorer/testnet/contract/${d.contract_id}">${d.contract_id}</a>`;
-  $('foot-contract').textContent='Contract: '+d.contract_id;
+  $('foot-contract').textContent='Contract: '+d.contract_id; const cs=$('contract-state'); if(cs) cs.textContent='Deployed (testnet)';
 }).catch(()=>{});
 render();
 </script>
