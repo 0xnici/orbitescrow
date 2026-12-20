@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <title>OrbitEscrow: Trust moves at the speed of Stellar</title>
 <style>
-:root{--bg:#080D19;--surface:#101A2B;--elev:#16243A;--blue:#3478F6;--cyan:#42D9FF;--violet:#8667FF;--ok:#35D69A;--warn:#F5B95C;--err:#F16D7A;--txt:#F4F7FC;--mut:#9AAAC0;--line:#ffffff14}
+:root{--bg:#080D19;--surface:#101A2B;--elev:#16243A;--blue:#3478F6;--cyan:#42D9FF;--violet:#8667FF;--ok:#35D69A;--warn:#F5B95C;--err:#F16D7A;--txt:#F4F7FC;--mut:#B8C6DA;--line:#ffffff14}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1000px 560px at 88% -8%,#8667ff2e,transparent),radial-gradient(900px 520px at -12% 26%,#3478f62b,transparent),var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(900px 600px at 50% 0%,#000,transparent)}
@@ -40,7 +40,7 @@ nav{display:flex;align-items:center;gap:22px;padding:20px 0;flex-wrap:wrap}
 .s3{bottom:16px;left:70px;background:var(--warn);box-shadow:0 0 16px var(--warn)}
 section{padding:34px 0}
 .sec-h{font-size:32px;margin:0 0 8px}.sec-p{color:var(--mut);line-height:1.65;max-width:680px}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
 .tl{background:linear-gradient(180deg,#ffffff08,#ffffff03);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
 .tl b{color:var(--cyan);font-family:'Space Grotesk';font-size:13px;letter-spacing:.1em}
 .tl h3{margin:10px 0 6px;font-size:17px}.tl p{color:var(--mut);font-size:14px;line-height:1.6;margin:0}
@@ -76,7 +76,7 @@ details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin
 summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.65}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
 .view{display:none}.view.on{display:block}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:42px}.timeline,.cards{grid-template-columns:1fr 1fr}.appgrid{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:42px}.timeline{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.appgrid{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.navlinks{display:none}}
 @media(max-width:560px){.timeline,.cards{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}table{font-size:13px}.hide-m{display:none}.orbit{height:280px}.r1{width:260px;height:260px}}
 
 /* refinement pass */
@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 .txsum div{background:var(--elev);border:1px solid var(--line);border-radius:14px;padding:14px}
 .txsum span{display:block;color:var(--mut);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
 .txsum b{font-size:16px;font-variant-numeric:tabular-nums}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--mut)}
+.empty{border:1px dashed #ffffff33;border-radius:14px;padding:26px;text-align:center;color:#C7D3E6;background:#ffffff08}
 .proofbox{background:#080D19;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
 @media(max-width:900px){
   nav{padding:12px 0;gap:10px}.net{margin-left:0}.badge{padding:5px 10px;font-size:11.5px}
@@ -150,6 +150,7 @@ h2{line-height:1.2}
 @media(max-width:900px){.orbit3d{height:260px}.ra{width:250px;height:250px}.rb{width:200px;height:200px}.rc{width:150px;height:150px}.planet{width:84px;height:84px}}
 .btn,.badge,.chip,.step{font-family:'Chakra Petch','Plus Jakarta Sans',sans-serif;letter-spacing:.02em}
 .stat b,.amount,.txsum b{font-family:'Orbitron',sans-serif}
+@media(max-width:1100px){#wallet-badge{display:none}}
 </style>
 </head>
 <body>
@@ -157,7 +158,7 @@ h2{line-height:1.2}
 <nav>
   <a class="brand" href="#" id="brand"><svg class="logo" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="9" fill="url(#g)"/><ellipse cx="24" cy="24" rx="21" ry="9" stroke="#42D9FF" stroke-width="2" transform="rotate(-24 24 24)"/><circle cx="42" cy="15" r="3.4" fill="#35D69A"/><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#42D9FF"/><stop offset="1" stop-color="#8667FF"/></linearGradient></defs></svg>OrbitEscrow</a>
   <div class="navlinks"><a href="#how">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a></div>
-  <div class="net"><span class="badge" title="Demo preview. No live connection is made."><i style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></i>Stellar Testnet: demo preview, not connected</span><span class="badge" id="wallet-badge">Demo wallet (simulated) · GDBL…DEEL</span>
+  <div class="net"><span class="badge" title="Demo preview. No live connection is made."><i style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></i>Testnet demo</span><span class="badge" id="wallet-badge">Demo · GDBL…DEEL</span>
   <button class="btn" id="launch">Launch App</button></div>
 </nav>
 
@@ -243,7 +244,7 @@ h2{line-height:1.2}
           <div class="stat"><b id="st-refund">0</b><span>Refunded</span></div>
           <div class="stat"><b>Testnet</b><span>Network · demo balance not shown as real</span></div>
         </div>
-        <button class="btn" data-goto="create">+ Create Escrow</button>
+        <button class="btn" data-goto="create">+ Create Escrow</button> <button class="btn ghost" id="load-sample">Load sample escrow</button>
         <div class="txsum">
           <div><span>Mode</span><b>Demo Preview: Not Connected</b></div>
           <div><span>Network</span><b>Stellar Testnet: not connected</b></div>
@@ -432,9 +433,17 @@ $('rf-btn').onclick=()=>{ if(!confirm(`Refund ${current.amount} XLM to the clien
 fetch('deployment.json').then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.contract_id) return;
   window.__contractId=d.contract_id;
-  $('contract-id').innerHTML=`<a href="https://stellar.expert/explorer/testnet/contract/${d.contract_id}">${d.contract_id}</a>`;
+  $('contract-id').innerHTML=`<a href="https://stellar.expert/explorer/testnet/contract/${d.contract_id}" target="_blank" rel="noopener">${d.contract_id.slice(0,6)}…${d.contract_id.slice(-4)}</a><button class="copy" data-copy="${d.contract_id}">Copy</button>`;
   $('foot-contract').textContent='Contract: '+d.contract_id; const cs=$('contract-state'); if(cs) cs.textContent='Deployed (testnet)';
 }).catch(()=>{});
+$('load-sample').onclick=async()=>{
+  if(current){show('detail');return}
+  current=DemoAdapter.create({title:'Logo for a coffee stall',desc:'One logo, PNG and SVG, two revisions.',
+    creator:'GBWJSTAMWNI47WH7TGK6FWDI2CVOORAB72M6ORBFU56UYFCLR4CJEJ3Q',amount:25,days:3});
+  current.proofAt=new Date().toLocaleString('en-GB');
+  DemoAdapter.proof(current, await sha('https://example.com/final-logo.svg'));
+  render(); show('dash');
+};
 render();
 </script>
 </body>
