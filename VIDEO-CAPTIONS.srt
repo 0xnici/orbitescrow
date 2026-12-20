@@ -1,0 +1,35 @@
+1
+00:00:00,500 --> 00:00:06,000
+This is OrbitEscrow. Small jobs, paid with proof.
+
+2
+00:00:06,500 --> 00:00:11,000
+The dashboard shows the demo mode clearly. Nothing here is faked.
+
+3
+00:00:11,500 --> 00:00:16,000
+A client creates an escrow: 25 XLM for a logo.
+
+4
+00:00:16,500 --> 00:00:20,500
+Review first. Then the funds get locked.
+
+5
+00:00:21,000 --> 00:00:26,000
+The creator finishes the work and sends the proof.
+
+6
+00:00:26,500 --> 00:00:30,500
+The proof hash goes on record. Anyone can check it later.
+
+7
+00:00:31,000 --> 00:00:37,000
+The client reviews it and releases the payment.
+
+8
+00:00:37,500 --> 00:00:42,500
+Done. The real contract already runs on Stellar testnet.
+
+9
+00:00:43,000 --> 00:00:46,000
+Contract ID and transactions are in the repo. Thanks for watching.
