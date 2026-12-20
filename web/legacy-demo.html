@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitEscrow — micro-work escrow on Stellar</title>
+<style>
+:root{--bg:#05070f;--panel:#0b1020cc;--line:#ffffff1f;--txt:#eef2ff;--mut:#9aa7c7;--acc:#7c5cff;--acc2:#00d4ff;--ok:#2ee6a8}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(1100px 600px at 85% -10%,#2a1a6e55,transparent),radial-gradient(900px 500px at -10% 30%,#003a5c66,transparent),var(--bg);color:var(--txt);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff9,transparent),radial-gradient(1px 1px at 68% 12%,#fff7,transparent),radial-gradient(1.5px 1.5px at 84% 38%,#fff8,transparent),radial-gradient(1px 1px at 33% 64%,#fff6,transparent),radial-gradient(1px 1px at 52% 84%,#fff7,transparent),radial-gradient(1.5px 1.5px at 92% 76%,#fff6,transparent),radial-gradient(1px 1px at 6% 88%,#fff8,transparent);pointer-events:none}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:36px 20px 64px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+h1{font-size:64px;letter-spacing:-2px;margin:14px 0 10px;line-height:.95}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:17px;max-width:600px;line-height:1.6;color:var(--mut)}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;background:#ffffff0d;color:#cdd8ff;backdrop-filter:blur(8px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.orbit{position:relative;height:300px}
+.ring{position:absolute;inset:0;margin:auto;border:1px solid #ffffff22;border-radius:50%}
+.r1{width:280px;height:280px}.r2{width:200px;height:200px;border-style:dashed}.r3{width:120px;height:120px}
+.core{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#b9a7ff,#5a3df0 55%,#241060);box-shadow:0 0 60px #7c5cff88;display:grid;place-items:center;font-weight:800;font-size:15px}
+.sat{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--acc2);box-shadow:0 0 18px var(--acc2)}
+.s1{top:12px;left:50%}.s2{bottom:44px;right:52px;background:var(--ok);box-shadow:0 0 18px var(--ok)}.s3{bottom:18px;left:64px;background:#ffb86b;box-shadow:0 0 18px #ffb86b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:42px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px);box-shadow:0 24px 60px #0008}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.3px}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px;color:var(--mut)}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#05070f99;color:var(--txt)}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+button{margin-top:18px;margin-right:8px;background:linear-gradient(90deg,var(--acc),#5a3df0);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px #7c5cff55}
+button:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+button.ghost{background:#ffffff10;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.step{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;background:#ffffff08;color:var(--mut)}
+.step.on{background:linear-gradient(90deg,var(--acc2),var(--acc));color:#04060f;font-weight:700;border-color:transparent}
+.log{background:#02040add;border:1px solid var(--line);color:#a9f5d8;border-radius:16px;padding:16px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;min-height:110px}
+.amount{font-size:36px;font-weight:800;letter-spacing:-1px}
+.note{font-size:13px;color:var(--mut);line-height:1.65}
+a{color:var(--acc2)}
+.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
+.topbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);background:#0b1020cc;border-radius:16px;padding:12px 16px;backdrop-filter:blur(14px)}
+.logo{font-weight:800;letter-spacing:.06em}
+.net{color:var(--ok);font-size:13px}.net i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:6px}
+.addr{color:var(--mut)}.bal{margin-left:auto;font-weight:700}
+.connect{margin:0;padding:8px 16px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:14px;background:#ffffff06}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--mut)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.bal{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="logo">◉ ORBITESCROW</span><span class="net"><i></i>Stellar Testnet</span><span class="addr mono">GDBL…DEEL</span><span class="bal">10,000 XLM</span><button class="connect">Connected</button></div>
+  <div class="stats"><div><b>25 XLM</b><span>locked in escrow</span></div><div><b>~5s</b><span>Stellar finality</span></div><div><b>0.00001 XLM</b><span>base fee</span></div><div><b>Soroban</b><span>smart contract</span></div></div>
+  <div class="hero"><div><span class="pill"><i></i>Stellar testnet · Soroban · XLM escrow</span>
+  <h1>Orbit<em>Escrow</em></h1>
+  <p class="sub">A client locks XLM for one small job. The creator sends proof of the finished work.
+  The client releases the payment. If no proof arrives before the deadline, the money goes back on its own.</p>
+
+</div><div class="orbit" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core">XLM</div><span class="sat s1"></span><span class="sat s2"></span><span class="sat s3"></span></div></div>
+  <div class="steps" id="steps">
+    <span class="step on">1. Client locks XLM</span>
+    <span class="step">2. Creator sends proof</span>
+    <span class="step">3. Client releases</span>
+    <span class="step">or refund after deadline</span>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>New escrow</h2>
+      <p class="note">Demo mode below mirrors the contract state machine in your browser.
+      Real actions run through the Soroban contract on testnet, see the proof panel.</p>
+      <label>Job</label>
+      <input id="job" value="Logo for a coffee stall">
+      <label>Creator address</label>
+      <input id="creator" value="GCREATOR...demo">
+      <label>Amount (XLM)</label>
+      <input id="amount" type="number" value="25" min="1">
+      <label>Deadline (days)</label>
+      <input id="days" type="number" value="3" min="1">
+      <button id="fund">Lock XLM in escrow</button>
+    </section>
+
+    <section class="card">
+      <h2>Escrow state</h2>
+      <div class="amount" id="state-amount">—</div>
+      <p id="state-text">No escrow yet. Lock XLM to start.</p>
+      <button id="proof" class="ghost" disabled>Creator: submit proof hash</button>
+      <button id="release" disabled>Client: release payment</button>
+      <button id="refund" class="ghost" disabled>Refund</button>
+      <p class="note">Proof is a SHA-256 hash of the delivered file. The contract stores the hash,
+      so both sides can check later that the file matches what was submitted.</p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Testnet proof</h2>
+    <p class="note" id="proof-panel">Contract ID and transaction hash are filled in after testnet deployment.
+    Anyone can verify them on a Stellar explorer.</p>
+  </section>
+
+  <div class="log" id="log" style="margin-top:20px">Ready.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let state='empty';
+function log(m){$('log').textContent+='\n'+m}
+function setStep(n){[...$('steps').children].forEach((s,i)=>s.classList.toggle('on',i===n))}
+async function sha(text){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('fund').onclick=()=>{
+  state='funded';setStep(1);
+  $('state-amount').textContent=$('amount').value+' XLM locked';
+  $('state-text').textContent='Job: '+$('job').value+' · deadline in '+$('days').value+' days · status Funded';
+  $('proof').disabled=false;$('refund').disabled=false;$('fund').disabled=true;
+  log('create_and_fund -> escrow #0, status Funded (demo mode, no transaction sent)');
+};
+$('proof').onclick=async()=>{
+  const h=await sha($('job').value+'|delivered');
+  state='proof';setStep(2);
+  $('state-text').textContent='Proof hash submitted: '+h.slice(0,24)+'… · status ProofSubmitted';
+  $('proof').disabled=true;$('release').disabled=false;$('refund').disabled=true;
+  log('submit_proof -> sha256 '+h);
+};
+$('release').onclick=()=>{
+  state='released';setStep(2);
+  $('state-amount').textContent='Paid out';
+  $('state-text').textContent='Creator received '+$('amount').value+' XLM · status Released';
+  $('release').disabled=true;
+  log('release -> funds transferred to creator (demo mode)');
+};
+$('refund').onclick=()=>{
+  state='refunded';setStep(3);
+  $('state-amount').textContent='Refunded';
+  $('state-text').textContent='Client got the XLM back · status Refunded';
+  $('proof').disabled=true;$('refund').disabled=true;
+  log('refund -> funds returned to client (demo mode)');
+};
+fetch('deployment.json').then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return;
+  $('proof-panel').innerHTML='Contract: <a href="https://stellar.expert/explorer/testnet/contract/'+d.contract_id+'">'+d.contract_id+'</a><br>'+
+  'Deploy tx: <a href="https://stellar.expert/explorer/testnet/tx/'+d.deploy_tx+'">'+d.deploy_tx+'</a><br>'+
+  'Fund tx: <a href="https://stellar.expert/explorer/testnet/tx/'+d.demo_tx+'">'+d.demo_tx+'</a>'+
+  (d.proof_tx?'<br>Proof tx: <a href="https://stellar.expert/explorer/testnet/tx/'+d.proof_tx+'">'+d.proof_tx+'</a>':'')+
+  (d.release_tx?'<br>Release tx: <a href="https://stellar.expert/explorer/testnet/tx/'+d.release_tx+'">'+d.release_tx+'</a>':'');
+}).catch(()=>{});
+</script>
+</body>
+</html>

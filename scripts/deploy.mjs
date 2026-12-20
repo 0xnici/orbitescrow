@@ -72,14 +72,16 @@ tx = await buildTx(creator, contract.call('submit_proof',
   StellarSdk.xdr.ScVal.scvBytes(proof)));
 r = await send(tx, creator);
 console.log('proof tx', r.hash);
+const proofTx = r.hash;
 
 tx = await buildTx(deployer, contract.call('release', StellarSdk.nativeToScVal(escrowId, { type: 'u64' })));
 r = await send(tx, deployer);
 console.log('release tx', r.hash);
+const releaseTx = r.hash;
 
 writeFileSync(new URL('../web/deployment.json', import.meta.url), JSON.stringify({
   network: 'testnet', contract_id: contractId, deploy_tx: deployTx, demo_tx: demoTx,
-  proof_tx: undefined, escrow_id: escrowId.toString(),
+  proof_tx: proofTx, release_tx: releaseTx, escrow_id: escrowId.toString(),
   client: deployer.publicKey(), creator: creator.publicKey(),
 }, null, 2));
 console.log('deployment.json written');
