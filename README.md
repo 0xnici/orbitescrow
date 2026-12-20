@@ -65,3 +65,31 @@ MIT
 - Explorer: https://stellar.expert/explorer/testnet/contract/CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD
 
 Run the web demo: `cd web && python3 -m http.server 8000` then open http://localhost:8000
+
+## Dispute and arbiter boundaries
+
+This MVP has no arbiter and no admin withdrawal. The contract only supports:
+release by the client after proof, refund by the client before proof, and
+timeout refund to the client after the deadline with no proof. If a client
+refuses to release after delivery, the public proof hash is the evidence;
+resolution beyond that is out of scope for this submission and is stated
+honestly in the UI.
+
+## Exact commands
+
+```bash
+cargo test
+stellar contract build
+cd web && python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Judge walkthrough (90 seconds)
+
+0:00 Landing: one request, funds locked, proof, release. Note the honest
+demo labels and the deployed testnet contract in the security section.
+0:20 Launch App, Load sample escrow: dashboard lifecycle, amount, parties.
+0:40 Client Review: proof hash, copy button, approve and release.
+1:00 Refund tab: deadline refund path, confirmation dialog.
+1:15 Explorer link: contract ID and fund, proof, release transactions.
+1:30 Close: repo, tests, README commands reproduce everything.
