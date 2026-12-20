@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OrbitEscrow — Trust moves at the speed of Stellar</title>
+<title>OrbitEscrow: Trust moves at the speed of Stellar</title>
 <style>
 :root{--bg:#080D19;--surface:#101A2B;--elev:#16243A;--blue:#3478F6;--cyan:#42D9FF;--violet:#8667FF;--ok:#35D69A;--warn:#F5B95C;--err:#F16D7A;--txt:#F4F7FC;--mut:#9AAAC0;--line:#ffffff14}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -135,10 +135,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     <p class="sec-p">No blockchain knowledge needed. The contract holds the money until the work is proven,
     or sends it back when the deadline passes.</p>
     <div class="timeline">
-      <div class="tl"><b>01 — FUNDS LOCKED</b><h3>Client deposits XLM</h3><p>The payment sits in the Soroban contract, not with either side.</p></div>
-      <div class="tl"><b>02 — WORK IN PROGRESS</b><h3>Creator does the job</h3><p>Both sides can see the amount, deadline, and status on-chain.</p></div>
-      <div class="tl"><b>03 — PROOF SUBMITTED</b><h3>Delivery hash on-chain</h3><p>The creator commits a SHA-256 hash of the delivered file.</p></div>
-      <div class="tl"><b>04 — PAYMENT RELEASED</b><h3>Client approves</h3><p>One approval moves the XLM to the creator in seconds.</p></div>
+      <div class="tl"><b>01: FUNDS LOCKED</b><h3>Client deposits XLM</h3><p>The payment sits in the Soroban contract, not with either side.</p></div>
+      <div class="tl"><b>02: WORK IN PROGRESS</b><h3>Creator does the job</h3><p>Both sides can see the amount, deadline, and status on-chain.</p></div>
+      <div class="tl"><b>03: PROOF SUBMITTED</b><h3>Delivery hash on-chain</h3><p>The creator commits a SHA-256 hash of the delivered file.</p></div>
+      <div class="tl"><b>04: PAYMENT RELEASED</b><h3>Client approves</h3><p>One approval moves the XLM to the creator in seconds.</p></div>
       <div class="tl refund"><b>ALTERNATIVE</b><h3>Deadline expired → refund</h3><p>No proof in time? Anyone can trigger the refund back to the client.</p></div>
     </div>
   </section>
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     <p class="sec-p">One small Soroban contract, five entry points, no admin key holding your funds.
     Every state change is a Stellar transaction anyone can verify on an explorer.</p>
     <div class="cards">
-      <div class="card"><h3>Contract</h3><p class="mono" id="contract-id">Not deployed yet — placeholder, no fabricated ID.</p></div>
+      <div class="card"><h3>Contract</h3><p class="mono" id="contract-id">Not deployed yet: placeholder, no fabricated ID.</p></div>
       <div class="card"><h3>Network</h3><p>Stellar Testnet for this demo. Mainnet only after explicit owner approval.</p></div>
       <div class="card"><h3>Proof</h3><p>SHA-256 delivery hash stored on-chain, so the delivered file can be checked later.</p></div>
     </div>
@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
     <main>
       <section class="view on panel" id="view-dash">
         <h2 style="margin:0">Dashboard</h2>
-        <p class="small mut">Demo mode — simulated state mirrors the Soroban contract. No transaction is sent from this preview.</p>
+        <p class="small mut">Demo mode: simulated state mirrors the Soroban contract. No transaction is sent from this preview.</p>
         <div class="stats">
           <div class="stat"><b id="st-active">1</b><span>Active escrows</span></div>
           <div class="stat"><b id="st-done">0</b><span>Completed</span></div>
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 
       <section class="view panel" id="view-create">
         <h2 style="margin:0">Create escrow</h2>
-        <p class="small mut">Review step included. Funds are only locked after a successful contract transaction — this demo simulates that step.</p>
+        <p class="small mut">Review step included. Funds are only locked after a successful contract transaction: this demo simulates that step.</p>
         <label>Task title</label><input id="f-title" value="Logo for a coffee stall">
         <label>Task description</label><textarea id="f-desc" rows="3">One logo, PNG and SVG, two revisions.</textarea>
         <label>Creator wallet address</label><input id="f-creator" value="GBWJSTAMWNI47WH7TGK6FWDI2CVOORAB72M6ORBFU56UYFCLR4CJEJ3Q">
@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   </div>
 </div>
 
-<footer><span>OrbitEscrow — Stellar Hacks demo</span><span>Demo data is simulated and labeled.</span>
+<footer><span>OrbitEscrow: Stellar Hacks demo</span><span>Demo data is simulated and labeled.</span>
 <span id="foot-contract" class="mono">Contract: not deployed yet</span></footer>
 </div>
 
@@ -293,14 +293,14 @@ function render(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)});
   if(current){
     $('detail-kv').innerHTML=`
-      <dt>Escrow</dt><dd>#${current.id} — ${current.title}</dd>
+      <dt>Escrow</dt><dd>#${current.id}: ${current.title}</dd>
       <dt>Client</dt><dd class="mono">GDBL3LQKNEVVY44BQINI76XBKIGDCMJJVZLYU5XXWOYEH7YRFBAZDEEL (demo)</dd>
       <dt>Creator</dt><dd class="mono">${current.creator}</dd>
       <dt>Amount</dt><dd>${current.amount} XLM</dd>
       <dt>Deadline</dt><dd>${current.days} days from funding</dd>
       <dt>Status</dt><dd>${chip(current.status)}</dd>
-      <dt>Proof hash</dt><dd class="mono">${current.proof||'—'}</dd>
-      <dt>Contract</dt><dd class="mono">${window.__contractId||'Not deployed yet — placeholder'}</dd>
+      <dt>Proof hash</dt><dd class="mono">${current.proof||'-'}</dd>
+      <dt>Contract</dt><dd class="mono">${window.__contractId||'Not deployed yet: placeholder'}</dd>
       <dt>Transactions</dt><dd>Demo mode: no on-chain transaction yet.</dd>`;
     $('detail-log').textContent=DemoAdapter.log.join('\n');
     $('deliver-req').textContent=`Task: ${current.title}. ${current.desc} Deadline: ${current.days} days.`;
@@ -344,7 +344,7 @@ $('f-review').onclick=()=>{
   else if(!(days>=1)) err='Deadline must be at least 1 day.';
   $('f-err').textContent=err;
   $('f-confirm').disabled=!!err;
-  $('review-box').innerHTML=err?'':`Review: lock <b>${amount} XLM</b> for “${title}”, creator <span class="mono">${creator.slice(0,6)}…${creator.slice(-4)}</span>, deadline ${days} days. Demo only — no funds move.`;
+  $('review-box').innerHTML=err?'':`Review: lock <b>${amount} XLM</b> for “${title}”, creator <span class="mono">${creator.slice(0,6)}…${creator.slice(-4)}</span>, deadline ${days} days. Demo only: no funds move.`;
 };
 $('f-confirm').onclick=()=>{
   $('f-confirm').disabled=true; $('f-confirm').textContent='Locking…';

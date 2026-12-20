@@ -9,7 +9,7 @@ client, so funds never get stuck.
 
 ## Contract
 
-`contracts/orbit-escrow` — one Soroban contract, five entry points:
+`contracts/orbit-escrow`: one Soroban contract, five entry points:
 
 - `create_and_fund(client, creator, token, amount, deadline)` locks funds
 - `submit_proof(id, proof_hash)` creator commits the delivery hash
