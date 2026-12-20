@@ -54,3 +54,14 @@ transaction hashes for verification on a Stellar explorer.
 ## License
 
 MIT
+
+## Testnet deployment (proof)
+
+- Contract: `CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD`
+- Deploy tx: `dbf806f35a2c52d14de189d6fdd5ec1b3668d29a6d4747f6205f5b73bf14564c`
+- Demo escrow #0 fund tx: `05625c0428600da80d6b65389a55799de96ea2f21dc16882c0d841427244447b`
+- Proof tx: `527e63d58aa4c4d61a1c296f8cb04388f515c6108a2dff2aae6d7ca10f32cb6c`
+- Release tx: `739608ac7b1abbe19a22c75cd797976fcf5975c63270369c7a6a86df0edc169b`
+- Explorer: https://stellar.expert/explorer/testnet/contract/CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD
+
+Run the web demo: `cd web && python3 -m http.server 8000` then open http://localhost:8000
