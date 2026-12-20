@@ -129,6 +129,24 @@ input,textarea{transition:border-color .15s ease,outline-color .15s ease}
 .chip{display:inline-block;min-width:86px;text-align:center}
 label{margin-top:18px}
 h2{line-height:1.2}
+
+.orbit3d{position:relative;height:380px;perspective:900px}
+.planet{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#d8ccff,#7c5cff 45%,#2a1666 78%,#12082e);
+ box-shadow:inset -18px -14px 34px #000a,0 0 80px #8667ff66;display:grid;place-items:center;
+ font-weight:800;color:#fff;z-index:3}
+.ring3d{position:absolute;inset:0;margin:auto;border:1px solid #ffffff30;border-radius:50%;transform-style:preserve-3d}
+.ra{width:340px;height:340px;transform:rotateX(72deg) rotateZ(-14deg);animation:spinA 26s linear infinite;border-style:dashed}
+.rb{width:260px;height:260px;transform:rotateX(64deg) rotateY(24deg);animation:spinB 34s linear infinite;border-color:#8667ff55}
+.rc{width:190px;height:190px;transform:rotateX(78deg) rotateZ(20deg);animation:spinA 20s linear infinite reverse}
+@keyframes spinA{from{transform:rotateX(72deg) rotateZ(-14deg) rotate(0)}to{transform:rotateX(72deg) rotateZ(-14deg) rotate(360deg)}}
+@keyframes spinB{from{transform:rotateX(64deg) rotateY(24deg) rotate(0)}to{transform:rotateX(64deg) rotateY(24deg) rotate(-360deg)}}
+.orb{position:absolute;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;z-index:4;
+ background:radial-gradient(circle at 32% 28%,#c9b8ff,#6d4df0 60%,#241060);box-shadow:0 0 22px #8667ff88}
+.o1{top:36px;left:58%}.o2{bottom:64px;right:12%;background:radial-gradient(circle at 32% 28%,#bfe9ff,#3478F6 60%,#0d2a5c);box-shadow:0 0 22px #42d9ff77}
+.o3{bottom:36px;left:20%}.o4{top:120px;left:6%;width:20px;height:20px;background:radial-gradient(circle at 32% 28%,#d9ffe9,#35D69A 60%,#0b4a33);box-shadow:0 0 18px #35d69a77}
+@media(prefers-reduced-motion:reduce){.ra,.rb,.rc{animation:none}}
+@media(max-width:900px){.orbit3d{height:260px}.ra{width:250px;height:250px}.rb{width:200px;height:200px}.rc{width:150px;height:150px}.planet{width:84px;height:84px}}
 </style>
 </head>
 <body>
@@ -152,28 +170,11 @@ h2{line-height:1.2}
       <p class="small mut" style="margin-top:16px">Secure work. Lock funds. Deliver proof. Release payment.
       Demo mode is clearly labeled; no funds move in this preview.</p>
     </div>
-    <div class="orbit" aria-hidden="true">
-    <svg viewBox="0 0 520 380" style="width:100%;height:100%">
-      <defs>
-        <radialGradient id="neb" cx="80%" cy="10%" r="70%"><stop offset="0%" stop-color="#8667FF" stop-opacity=".45"/><stop offset="100%" stop-color="#8667FF" stop-opacity="0"/></radialGradient>
-        <radialGradient id="core" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#c9b8ff"/><stop offset="55%" stop-color="#6d4df0"/><stop offset="100%" stop-color="#1b1040"/></radialGradient>
-      </defs>
-      <rect width="520" height="380" fill="url(#neb)"/>
-      <g fill="#ffffff"><circle cx="40" cy="60" r="1.2" opacity=".7"/><circle cx="120" cy="30" r="1" opacity=".5"/><circle cx="210" cy="80" r="1.3" opacity=".8"/><circle cx="330" cy="40" r="1" opacity=".6"/><circle cx="460" cy="90" r="1.2" opacity=".7"/><circle cx="70" cy="300" r="1" opacity=".5"/><circle cx="180" cy="340" r="1.2" opacity=".6"/><circle cx="420" cy="320" r="1" opacity=".5"/><circle cx="490" cy="220" r="1.3" opacity=".7"/><circle cx="30" cy="190" r="1" opacity=".6"/></g>
-      <ellipse cx="300" cy="190" rx="215" ry="74" fill="none" stroke="#ffffff33" stroke-dasharray="3 6" transform="rotate(-14 300 190)"/>
-      <ellipse cx="300" cy="190" rx="128" ry="168" fill="none" stroke="#8667ff66" transform="rotate(18 300 190)"/>
-      <ellipse cx="300" cy="190" rx="86" ry="86" fill="none" stroke="#ffffff22"/>
-      <circle cx="300" cy="190" r="34" fill="url(#core)"/>
-      <text x="300" y="196" text-anchor="middle" fill="#fff" font-size="15" font-weight="800" font-family="Inter,sans-serif">XLM</text>
-      <g font-family="Inter,sans-serif" font-size="11" font-weight="700">
-        <circle cx="103" cy="135" r="17" fill="#6d4df0"/><text x="103" y="140" text-anchor="middle" fill="#fff">◉</text>
-        <circle cx="409" cy="51" r="17" fill="#6d4df0"/><text x="409" y="56" text-anchor="middle" fill="#fff">◆</text>
-        <circle cx="469" cy="213" r="17" fill="#3478F6"/><text x="469" y="218" text-anchor="middle" fill="#fff">≡</text>
-        <circle cx="255" cy="333" r="17" fill="#6d4df0"/><text x="255" y="338" text-anchor="middle" fill="#fff">⬡</text>
-        <circle cx="211" cy="81" r="15" fill="#101A2B" stroke="#ffffff2a"/><text x="211" y="86" text-anchor="middle" fill="#9AAAC0">✦</text>
-        <circle cx="419" cy="277" r="15" fill="#101A2B" stroke="#ffffff2a"/><text x="419" y="282" text-anchor="middle" fill="#9AAAC0">⇄</text>
-      </g>
-    </svg></div>
+    <div class="orbit3d" aria-hidden="true">
+      <div class="ring3d ra"></div><div class="ring3d rb"></div><div class="ring3d rc"></div>
+      <div class="planet">XLM</div>
+      <span class="orb o1">◉</span><span class="orb o2">◆</span><span class="orb o3">⬡</span><span class="orb o4">✦</span>
+    </div>
     <div class="core">XLM</div><span class="sat s1"></span><span class="sat s2"></span><span class="sat s3"></span></div>
   </header>
 
