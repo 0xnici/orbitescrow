@@ -113,6 +113,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   table th,table td{padding:9px 5px}
 }
 button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* UX consistency pass */
+:root{--r:16px;--pad:22px}
+.btn{transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.card,.panel,.tl,.stat,.txsum div{border-radius:var(--r)}
+.panel{padding:26px}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.btn{transition:none}}
+input,textarea{transition:border-color .15s ease,outline-color .15s ease}
+.side button{transition:background .15s ease,color .15s ease}
+.chip{display:inline-block;min-width:86px;text-align:center}
+label{margin-top:18px}
+h2{line-height:1.2}
 </style>
 </head>
 <body>
