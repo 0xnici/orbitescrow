@@ -103,6 +103,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
   .panel{padding:18px}.txsum{grid-template-columns:1fr 1fr}
   .side{padding:8px}.side button{padding:9px 12px}
 }
+
+@media(max-width:900px){
+  .net .badge{font-size:11px;padding:5px 9px}
+  .cta .btn{white-space:nowrap;padding:13px 10px;font-size:14.5px}
+  .orbit{height:200px}.r1{width:190px;height:190px}.r2{width:138px;height:138px}.r3{width:92px;height:92px}
+  h1{font-size:36px}.hero{padding-top:10px}
+  .txsum{grid-template-columns:1fr 1fr}
+  table th,table td{padding:9px 5px}
+}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -110,7 +120,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-siz
 <nav>
   <a class="brand" href="#" id="brand"><svg class="logo" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="9" fill="url(#g)"/><ellipse cx="24" cy="24" rx="21" ry="9" stroke="#42D9FF" stroke-width="2" transform="rotate(-24 24 24)"/><circle cx="42" cy="15" r="3.4" fill="#35D69A"/><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#42D9FF"/><stop offset="1" stop-color="#8667FF"/></linearGradient></defs></svg>OrbitEscrow</a>
   <div class="navlinks"><a href="#how">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a></div>
-  <div class="net"><span class="badge"><i></i>Stellar Testnet</span><span class="badge" id="wallet-badge">Demo wallet · GDBL…DEEL</span>
+  <div class="net"><span class="badge" title="Demo preview. No live connection is made."><i style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></i>Stellar Testnet: demo preview, not connected</span><span class="badge" id="wallet-badge">Demo wallet (simulated) · GDBL…DEEL</span>
   <button class="btn" id="launch">Launch App</button></div>
 </nav>
 
@@ -282,8 +292,8 @@ function render(){
   $('dash-summary').innerHTML=current?`
     <div class="txsum">
       <div><span>Escrow amount</span><b>${current.amount} XLM</b></div>
-      <div><span>Status</span><b>${current.status}</b></div>
-      <div><span>Deadline</span><b>${current.days} days</b></div>
+      <div><span>Status</span><b>${{Funded:'Funds locked',ProofSubmitted:'Proof submitted',Released:'Payment released',Refunded:'Refunded'}[current.status]}</b></div>
+      <div><span>Deadline</span><b>${current.days} days from funding</b></div>
       <div><span>Creator</span><b class="mono">${current.creator.slice(0,6)}…${current.creator.slice(-4)}</b></div>
     </div>
     <div class="lifecycle">${['Funds locked','Work in progress','Proof submitted','Payment released'].map((t,i)=>
@@ -308,14 +318,22 @@ function render(){
     $('review-body').innerHTML=current.proof?`
       <div class="txsum">
         <div><span>Amount</span><b>${current.amount} XLM</b></div>
-        <div><span>Status</span><b>${current.status}</b></div>
-        <div><span>Deadline</span><b>${current.days} days</b></div>
+        <div><span>Status</span><b>${{Funded:'Funds locked',ProofSubmitted:'Proof submitted',Released:'Payment released',Refunded:'Refunded'}[current.status]}</b></div>
+        <div><span>Deadline</span><b>${current.days} days from funding</b></div>
         <div><span>Escrow</span><b>#${current.id}</b></div>
       </div>
       <p class="small"><b>${current.title}</b><br><span class="mut">${current.desc}</span></p>
+      <dl class="kv">
+        <dt>Client</dt><dd class="mono">GDBL…DEEL (demo wallet)</dd>
+        <dt>Creator</dt><dd class="mono">${current.creator}</dd>
+        <dt>Proof submitted</dt><dd>${current.proofAt||'-'}</dd>
+        <dt>Transaction</dt><dd>Demo mode. No on-chain transaction yet.</dd>
+      </dl>
+      <div class="lifecycle">${['Funds locked','Work in progress','Proof submitted','Payment released'].map((t,i)=>
+        `<div class="lc ${i<2?'done':i===2?'now':''}">${t}</div>`).join('')}</div>
       <div class="proofbox"><span class="mut small">SUBMITTED PROOF · SHA-256</span>
       <div class="mono" style="margin-top:6px">${current.proof}<button class="copy" data-copy="${current.proof}">Copy</button></div>
-      <p class="small mut" style="margin:8px 0 0">Delivery status: proof committed on-chain in production; simulated here.</p></div>`
+      <p class="small mut" style="margin:8px 0 0">Delivery status: proof hash recorded in demo mode. On-chain commitment happens only after deployment and a signed transaction.</p></div>`
       : '<div class="empty">No proof submitted yet. When the creator delivers, the task, proof hash, amount, and deadline appear here.</div>';
     $('r-release').disabled=current.status!=='ProofSubmitted';
     $('rf-btn').disabled=current.status!=='Funded';
@@ -359,7 +377,7 @@ $('d-submit').onclick=async()=>{
   const v=$('d-proof').value.trim();
   if(!v){ $('d-err').textContent='Add a proof URL or evidence note first.'; return; }
   $('d-err').textContent='';
-  DemoAdapter.proof(current, await sha(v));
+  current.proofAt=new Date().toLocaleString('en-GB'); DemoAdapter.proof(current, await sha(v));
   render(); show('review');
 };
 $('r-release').onclick=()=>{ DemoAdapter.release(current); render(); $('review-confirm').textContent='✓ Payment released in demo mode. In production this is a signed Stellar transaction with an explorer link.'; };
