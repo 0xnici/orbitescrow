@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <title>OrbitEscrow: Trust moves at the speed of Stellar</title>
 <style>
 :root{--bg:#080D19;--surface:#101A2B;--elev:#16243A;--blue:#3478F6;--cyan:#42D9FF;--violet:#8667FF;--ok:#35D69A;--warn:#F5B95C;--err:#F16D7A;--txt:#F4F7FC;--mut:#9AAAC0;--line:#ffffff14}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1000px 560px at 88% -8%,#8667ff2e,transparent),radial-gradient(900px 520px at -12% 26%,#3478f62b,transparent),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+body{margin:0;background:radial-gradient(1000px 560px at 88% -8%,#8667ff2e,transparent),radial-gradient(900px 520px at -12% 26%,#3478f62b,transparent),var(--bg);color:var(--txt);font-family:'Space Grotesk',Inter,system-ui,sans-serif}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(900px 600px at 50% 0%,#000,transparent)}
-h1,h2,h3,.brand{font-family:'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1,h2,.brand{font-family:'Orbitron','Space Grotesk',sans-serif;letter-spacing:.01em}h3{font-family:'Space Grotesk',sans-serif}
 a{color:var(--cyan)}button{font:inherit;cursor:pointer}
 .wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 20px 72px}
 nav{display:flex;align-items:center;gap:22px;padding:20px 0;flex-wrap:wrap}
@@ -66,11 +67,11 @@ label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase
 input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#080D19;color:var(--txt);font:inherit}
 input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
 .err{color:var(--err);font-size:13px;min-height:18px;margin-top:6px}
-.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
+.mono{font-family:'Space Mono',ui-monospace,monospace;font-size:12.5px;word-break:break-all}
 .mut{color:var(--mut)}.small{font-size:13px;line-height:1.65}
 .kv{display:grid;grid-template-columns:190px 1fr;gap:10px 18px;margin:16px 0;font-size:14.5px}
 .kv dt{color:var(--mut)}.kv dd{margin:0}
-.log{background:#05080f;border:1px solid var(--line);border-radius:14px;padding:15px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.75;color:#a9f5d8;white-space:pre-wrap;margin-top:16px}
+.log{background:#05080f;border:1px solid var(--line);border-radius:14px;padding:15px;font-family:'Space Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.75;color:#a9f5d8;white-space:pre-wrap;margin-top:16px}
 details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;background:#ffffff05}
 summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.65}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
