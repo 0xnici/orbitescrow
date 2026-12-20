@@ -19,7 +19,7 @@ nav{display:flex;align-items:center;gap:22px;padding:20px 0;flex-wrap:wrap}
 .navlinks{display:flex;gap:20px;margin-left:12px}.navlinks a{color:var(--mut);text-decoration:none;font-size:14.5px}
 .navlinks a:hover{color:var(--txt)}
 .net{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.badge{border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#cfe0ff}
+.badge{border:1px solid #ffffff38;background:#16243A;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#E6EEFB}
 .badge i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 10px var(--ok)}
 .btn{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:600;box-shadow:0 12px 32px #3478f655}
 .btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
@@ -131,7 +131,7 @@ input,textarea{transition:border-color .15s ease,outline-color .15s ease}
 label{margin-top:18px}
 h2{line-height:1.2}
 
-.orbit3d{position:relative;height:380px;perspective:900px}
+.orbit3d{position:relative;height:380px;perspective:900px;overflow:hidden;border-radius:20px}
 .planet{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;
  background:radial-gradient(circle at 32% 28%,#d8ccff,#7c5cff 45%,#2a1666 78%,#12082e);
  box-shadow:inset -18px -14px 34px #000a,0 0 80px #8667ff66;display:grid;place-items:center;
@@ -158,7 +158,7 @@ h2{line-height:1.2}
 <nav>
   <a class="brand" href="#" id="brand"><svg class="logo" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="9" fill="url(#g)"/><ellipse cx="24" cy="24" rx="21" ry="9" stroke="#42D9FF" stroke-width="2" transform="rotate(-24 24 24)"/><circle cx="42" cy="15" r="3.4" fill="#35D69A"/><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#42D9FF"/><stop offset="1" stop-color="#8667FF"/></linearGradient></defs></svg>OrbitEscrow</a>
   <div class="navlinks"><a href="#how">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a></div>
-  <div class="net"><span class="badge" title="Demo preview. No live connection is made."><i style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></i>Testnet demo</span><span class="badge" id="wallet-badge">Demo · GDBL…DEEL</span>
+  <div class="net"><span class="badge" title="Demo preview. No live connection is made."><i style="background:var(--warn);box-shadow:0 0 10px var(--warn)"></i>Demo Preview: Not Connected</span><span class="badge" id="wallet-badge">Demo · GDBL…DEEL</span>
   <button class="btn" id="launch">Launch App</button></div>
 </nav>
 
@@ -183,7 +183,7 @@ h2{line-height:1.2}
   </header>
 
   <section id="how">
-    <h2 class="sec-h">One escrow, four clear steps</h2>
+    <h2 class="sec-h">One escrow, clear lifecycle</h2>
     <p class="sec-p">No blockchain knowledge needed. The contract holds the money until the work is proven,
     or sends it back when the deadline passes.</p>
     <div class="timeline">
