@@ -151,6 +151,13 @@ h2{line-height:1.2}
 .btn,.badge,.chip,.step{font-family:'Chakra Petch','Plus Jakarta Sans',sans-serif;letter-spacing:.02em}
 .stat b,.amount,.txsum b{font-family:'Orbitron',sans-serif}
 @media(max-width:1100px){#wallet-badge{display:none}}
+
+.orbit3d[data-state="Funded"] .planet{box-shadow:inset -18px -14px 34px #000a,0 0 80px #42d9ff77}
+.orbit3d[data-state="ProofSubmitted"] .planet{box-shadow:inset -18px -14px 34px #000a,0 0 80px #f5b95c88}
+.orbit3d[data-state="Released"] .planet{box-shadow:inset -18px -14px 34px #000a,0 0 80px #35d69a88}
+.orbit3d[data-state="Refunded"] .planet{box-shadow:inset -18px -14px 34px #000a,0 0 80px #f16d7a88}
+.orbit3d.flat .ring3d{animation:none;transform:rotateX(72deg) rotateZ(-14deg)}
+.orbit-toggle{position:absolute;right:10px;bottom:10px;z-index:5;background:#16243acc;border:1px solid #ffffff33;color:#E6EEFB;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -174,7 +181,7 @@ h2{line-height:1.2}
       <p class="small mut" style="margin-top:16px">Secure work. Lock funds. Deliver proof. Release payment.
       Demo mode is clearly labeled; no funds move in this preview.</p>
     </div>
-    <div class="orbit3d" aria-hidden="true">
+    <div class="orbit3d" id="orbit3d" data-state="Funded"><button class="orbit-toggle" id="orbit-toggle" aria-pressed="false">3D on</button>
       <div class="ring3d ra"></div><div class="ring3d rb"></div><div class="ring3d rc"></div>
       <div class="planet">XLM</div>
       <span class="orb o1">◉</span><span class="orb o2">◆</span><span class="orb o3">⬡</span><span class="orb o4">✦</span>
@@ -444,6 +451,14 @@ $('load-sample').onclick=async()=>{
   DemoAdapter.proof(current, await sha('https://example.com/final-logo.svg'));
   render(); show('dash');
 };
+const orbit=document.getElementById('orbit3d');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){orbit.classList.add('flat');document.getElementById('orbit-toggle').textContent='3D off';}
+document.getElementById('orbit-toggle').onclick=e=>{
+  const off=orbit.classList.toggle('flat');
+  e.target.textContent=off?'3D off':'3D on';e.target.setAttribute('aria-pressed',off);
+};
+const _render=render;
+render=function(){_render(); if(current) orbit.dataset.state=current.status;};
 render();
 </script>
 </body>
