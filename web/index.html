@@ -216,7 +216,7 @@ h2{line-height:1.2}
     <p class="sec-p">One small Soroban contract, five entry points, no admin key holding your funds.
     Every state change is a Stellar transaction anyone can verify on an explorer.</p>
     <div class="cards">
-      <div class="card"><h3>Contract</h3><p class="mono" id="contract-id">Not deployed yet: placeholder, no fabricated ID.</p></div>
+      <div class="card"><h3>Contract</h3><p class="mono" id="contract-id">CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD</p></div>
       <div class="card"><h3>Network</h3><p>Stellar Testnet for this demo. Mainnet only after explicit owner approval.</p></div>
       <div class="card"><h3>Proof</h3><p>SHA-256 delivery hash stored on-chain, so the delivered file can be checked later.</p></div>
     </div>
@@ -256,7 +256,7 @@ h2{line-height:1.2}
           <div><span>Mode</span><b>Demo Preview: Not Connected</b></div>
           <div><span>Network</span><b>Stellar Testnet: not connected</b></div>
           <div><span>Wallet</span><b>Disconnected (simulated)</b></div>
-          <div><span>Contract</span><b id="contract-state">Not Deployed</b></div>
+          <div><span>Contract</span><b id="contract-state">Deployed testnet</b></div>
         </div>
         <div id="dash-summary"></div>
         <h3 style="margin:24px 0 4px">Escrow activity</h3>
@@ -365,7 +365,7 @@ function render(){
       <dt>Deadline</dt><dd>${current.days} days from funding</dd>
       <dt>Status</dt><dd>${chip(current.status)}</dd>
       <dt>Proof hash</dt><dd class="mono">${current.proof||'-'}</dd>
-      <dt>Contract</dt><dd class="mono">${window.__contractId||'Not deployed yet: placeholder'}</dd>
+      <dt>Contract</dt><dd class="mono">${window.__contractId||'CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD'}</dd>
       <dt>Transactions</dt><dd>Demo mode: no on-chain transaction yet.</dd>`;
     $('detail-log').textContent=DemoAdapter.log.join('\n');
     $('deliver-req').textContent=`Task: ${current.title}. ${current.desc} Deadline: ${current.days} days.`;
