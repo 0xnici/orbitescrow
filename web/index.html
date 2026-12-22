@@ -158,6 +158,81 @@ h2{line-height:1.2}
 .orbit3d[data-state="Refunded"] .planet{box-shadow:inset -18px -14px 34px #000a,0 0 80px #f16d7a88}
 .orbit3d.flat .ring3d{animation:none;transform:rotateX(72deg) rotateZ(-14deg)}
 .orbit-toggle{position:absolute;right:10px;bottom:10px;z-index:5;background:#16243acc;border:1px solid #ffffff33;color:#E6EEFB;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
+
+/* hero orbital upgrade, local pass: hero only, app surfaces stay 2D */
+.orbit3d{height:420px;perspective:none;border:1px solid #ffffff1f;background:
+ radial-gradient(420px 240px at 78% 18%,#8667ff38,transparent 70%),
+ radial-gradient(380px 260px at 14% 82%,#3478f633,transparent 70%),
+ radial-gradient(240px 180px at 52% 52%,#42d9ff1f,transparent 72%),
+ linear-gradient(180deg,#0b1426,#080d19)}
+.orbit3d::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.9;background-image:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 28% 68%,#bfe9ff,transparent),
+ radial-gradient(2px 2px at 44% 14%,#fff,transparent),radial-gradient(1px 1px at 63% 30%,#d8ccff,transparent),
+ radial-gradient(1.5px 1.5px at 82% 58%,#fff,transparent),radial-gradient(1px 1px at 90% 20%,#bfe9ff,transparent),
+ radial-gradient(1px 1px at 8% 84%,#fff,transparent),radial-gradient(2px 2px at 70% 86%,#d8ccff,transparent),
+ radial-gradient(1px 1px at 36% 44%,#fff,transparent),radial-gradient(1.5px 1.5px at 56% 76%,#bfe9ff,transparent)}
+.orbit3d::after{content:'';position:absolute;inset:auto -20% -46% -20%;height:62%;pointer-events:none;
+ background:radial-gradient(50% 100% at 50% 100%,#42d9ff26,transparent 72%)}
+.orbit-scene{position:absolute;inset:0;z-index:1;transform-style:flat;transition:transform .25s ease-out}
+.orbit3d .planet{width:128px;height:128px;font-family:'Orbitron',sans-serif;letter-spacing:.08em;
+ transition:box-shadow .25s ease-out,transform .25s ease-out}
+.orbit3d[data-state="Funded"]{--glow:#42d9ff99}.orbit3d[data-state="Funded"] .planet{box-shadow:inset -22px -16px 40px #000a,0 0 0 1px #42d9ff55}
+.orbit3d[data-state="ProofSubmitted"]{--glow:#f5b95caa}.orbit3d[data-state="ProofSubmitted"] .planet{box-shadow:inset -22px -16px 40px #000a,0 0 0 1px #f5b95c66}
+.orbit3d[data-state="Released"]{--glow:#35d69aaa}.orbit3d[data-state="Released"] .planet{box-shadow:inset -22px -16px 40px #000a,0 0 0 1px #35d69a66}
+.orbit3d[data-state="Refunded"]{--glow:#f16d7aaa}.orbit3d[data-state="Refunded"] .planet{box-shadow:inset -22px -16px 40px #000a,0 0 0 1px #f16d7a66}
+.orbit3d .planet::before{content:'';position:absolute;inset:-78px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,transparent 40%,var(--glow,#42d9ff99) 58%,transparent 75%);opacity:.38;transition:opacity .25s ease-out}
+.orbit3d .ring3d{border-width:1.5px;border-color:#ffffff4d;transition:opacity .25s ease-out}
+.orbit3d .rb{border-color:#a78bff88}.orbit3d .rc{border-color:#42d9ff66}
+.orbit3d.flat .orbit-scene{transform:none!important}
+.orbit3d.flat .orb-face{animation:none}
+.orbit3d.paused .ring3d,.orbit3d.paused .orb-face{animation-play-state:paused}
+.orbit3d:has(.orb:hover) .ring3d,.orbit3d:has(.orb:focus-visible) .ring3d,
+.orbit3d:has(.orb:hover) .orb-face,.orbit3d:has(.orb:focus-visible) .orb-face{animation-play-state:paused}
+button.orb{z-index:5;width:52px;height:52px;min-width:52px;min-height:52px;border:0;background:none;padding:0;border-radius:50%;
+ font-family:'Chakra Petch',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.05;
+ text-align:center;cursor:pointer;transition:transform .2s ease-out,opacity .2s ease-out}
+.orb-face{display:grid;place-items:center;align-content:center;width:52px;height:52px;border-radius:50%;
+ border:1px solid #ffffff44;color:#fff;animation:orbFloat 5.2s ease-in-out infinite alternate}
+button.orb i{display:block;width:9px;height:9px;margin:0 auto 3px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+button.orb:hover{transform:scale(1.07)}
+button.orb:active{transform:scale(.97)}
+button.orb[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@keyframes orbFloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.o1{top:34px;left:60%}.o1 .orb-face{background:radial-gradient(circle at 32% 28%,#bfe9ff,#1d7fd1 58%,#0d2a5c);box-shadow:0 0 26px #42d9ff99}
+.o2{top:96px;right:7%;bottom:auto}.o2 .orb-face{background:radial-gradient(circle at 32% 28%,#ffe3ae,#d98a1d 58%,#5c340d);box-shadow:0 0 26px #f5b95c99}.o2 .orb-face{animation-delay:.7s}
+.o3{bottom:92px;right:16%;left:auto}.o3 .orb-face{background:radial-gradient(circle at 32% 28%,#d9ffe9,#159a68 58%,#0b4a33);box-shadow:0 0 26px #35d69a99}.o3 .orb-face{animation-delay:1.3s}
+.o4{bottom:96px;left:9%;top:auto}.o4 .orb-face{background:radial-gradient(circle at 32% 28%,#ffd6db,#d14a5c 58%,#5c0d18);box-shadow:0 0 26px #f16d7a99}.o4 .orb-face{animation-delay:1.9s}
+.orbit-caption{position:absolute;left:12px;bottom:12px;z-index:6;max-width:calc(100% - 118px);margin:0;
+ background:#0b1426d9;border:1px solid #ffffff2b;border-radius:14px;padding:10px 13px;
+ font-size:13px;line-height:1.45;color:var(--mut);transition:opacity .2s ease-out}
+.orbit-caption strong{color:var(--txt)}
+.orbit-caption .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);
+ box-shadow:0 0 12px var(--cyan);margin-right:7px}
+.orbit3d[data-state="ProofSubmitted"] .orbit-caption .dot{background:var(--warn);box-shadow:0 0 12px var(--warn)}
+.orbit3d[data-state="Released"] .orbit-caption .dot{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.orbit3d[data-state="Refunded"] .orbit-caption .dot{background:var(--err);box-shadow:0 0 12px var(--err)}
+.orbit-toggle{min-height:44px;padding:10px 16px;z-index:7}
+.orbit-toggle:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.proof-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.proof-strip a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 15px;border-radius:999px;
+ border:1px solid #ffffff2e;background:#ffffff0a;color:var(--txt);text-decoration:none;font-size:13.5px;font-weight:600;
+ transition:transform .2s ease-out,opacity .2s ease-out}
+.proof-strip a:hover{transform:translateY(-1px)}
+.proof-strip a:active{transform:scale(.97)}
+.proof-strip a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.proof-strip a span{color:var(--cyan);font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){
+ .orbit3d{height:340px}.orbit3d .planet{width:96px;height:96px}
+ .ra{width:270px;height:270px}.rb{width:214px;height:214px}.rc{width:158px;height:158px}
+ .o1{top:22px;left:58%}.o2{top:74px;right:5%}.o3{bottom:104px;right:9%}.o4{bottom:108px;left:5%}
+ .orbit-caption{max-width:calc(100% - 112px);font-size:12.5px}
+ .proof-strip a{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .orbit3d .ring3d,.orb-face{animation:none!important}
+ .orbit-scene,.orbit3d .planet,button.orb,.proof-strip a,.orbit-caption{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -180,13 +255,25 @@ h2{line-height:1.2}
       <a class="btn ghost" href="#how" style="text-decoration:none;display:inline-block">Explore How It Works</a></div>
       <p class="small mut" style="margin-top:16px">Secure work. Lock funds. Deliver proof. Release payment.
       Demo mode is clearly labeled; no funds move in this preview.</p>
+      <nav class="proof-strip" aria-label="Proof links for judges">
+        <a href="https://stellar.expert/explorer/testnet/contract/CDEMTAJXRIP5ZSNAL5CFHJCKXNSRCS6ZNOF64VQJHRFRQW6X2QUY6WJD" target="_blank" rel="noopener"><span>Testnet</span>Contract explorer</a>
+        <a href="https://github.com/0xnici/orbitescrow" target="_blank" rel="noopener"><span>Code</span>GitHub repo</a>
+        <a href="https://youtu.be/O60qH5RbnpA" target="_blank" rel="noopener"><span>Watch</span>Video demo: 44 seconds</a>
+      </nav>
+      <p class="small mut" style="margin-top:10px">Proof above is Stellar testnet. This page preview is a demo and moves no funds.</p>
     </div>
-    <div class="orbit3d" id="orbit3d" data-state="Funded"><button class="orbit-toggle" id="orbit-toggle" aria-pressed="false">3D on</button>
-      <div class="ring3d ra"></div><div class="ring3d rb"></div><div class="ring3d rc"></div>
-      <div class="planet">XLM</div>
-      <span class="orb o1">◉</span><span class="orb o2">◆</span><span class="orb o3">⬡</span><span class="orb o4">✦</span>
+    <div class="orbit3d" id="orbit3d" data-state="Funded">
+      <div class="orbit-scene" id="orbit-scene">
+        <div class="ring3d ra"></div><div class="ring3d rb"></div><div class="ring3d rc"></div>
+        <div class="planet" aria-hidden="true">XLM</div>
+      </div>
+        <button type="button" class="orb o1" data-orbit-state="Funded" aria-pressed="true" aria-label="Show Lock state: client funds locked in escrow, demo preview"><span class="orb-face"><i></i>Lock</span></button>
+        <button type="button" class="orb o2" data-orbit-state="ProofSubmitted" aria-pressed="false" aria-label="Show Proof state: creator delivery hash submitted, demo preview"><span class="orb-face"><i></i>Proof</span></button>
+        <button type="button" class="orb o3" data-orbit-state="Released" aria-pressed="false" aria-label="Show Release state: payment released to creator, demo preview"><span class="orb-face"><i></i>Release</span></button>
+        <button type="button" class="orb o4" data-orbit-state="Refunded" aria-pressed="false" aria-label="Show Refund state: funds returned to client, demo preview"><span class="orb-face"><i></i>Refund</span></button>
+      <p class="orbit-caption" id="orbit-caption" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong>Lock:</strong> client funds sit in the contract, not with either side. Demo preview, testnet proof linked on this page.</p>
+      <button type="button" class="orbit-toggle" id="orbit-toggle" aria-pressed="false">3D on</button>
     </div>
-    <div class="core">XLM</div><span class="sat s1"></span><span class="sat s2"></span><span class="sat s3"></span></div>
   </header>
 
   <section id="how">
@@ -452,13 +539,54 @@ $('load-sample').onclick=async()=>{
   render(); show('dash');
 };
 const orbit=document.getElementById('orbit3d');
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){orbit.classList.add('flat');document.getElementById('orbit-toggle').textContent='3D off';}
-document.getElementById('orbit-toggle').onclick=e=>{
-  const off=orbit.classList.toggle('flat');
-  e.target.textContent=off?'3D off':'3D on';e.target.setAttribute('aria-pressed',off);
+const orbitScene=document.getElementById('orbit-scene');
+const orbitCaption=document.getElementById('orbit-caption');
+const orbitToggle=document.getElementById('orbit-toggle');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const orbitCaptions={
+  Funded:'<span class="dot" aria-hidden="true"></span><strong>Lock:</strong> client funds sit in the contract, not with either side. Demo preview, testnet proof linked on this page.',
+  ProofSubmitted:'<span class="dot" aria-hidden="true"></span><strong>Proof:</strong> creator commits a delivery hash on-chain for the client to check. Demo preview.',
+  Released:'<span class="dot" aria-hidden="true"></span><strong>Release:</strong> client approval moves the XLM to the creator. Demo preview, no funds move here.',
+  Refunded:'<span class="dot" aria-hidden="true"></span><strong>Refund:</strong> deadline passes with no proof, funds return to the client. Demo preview.'
 };
+function setOrbitState(state){
+  if(!orbitCaptions[state]) return;
+  orbit.dataset.state=state;
+  orbitCaption.innerHTML=orbitCaptions[state];
+  document.querySelectorAll('[data-orbit-state]').forEach(b=>
+    b.setAttribute('aria-pressed',String(b.dataset.orbitState===state)));
+}
+document.querySelectorAll('[data-orbit-state]').forEach(b=>{
+  b.addEventListener('click',()=>setOrbitState(b.dataset.orbitState));
+  b.addEventListener('pointerdown',()=>orbit.classList.add('paused'));
+  ['pointerup','pointercancel','pointerleave','blur'].forEach(ev=>
+    b.addEventListener(ev,()=>orbit.classList.remove('paused')));
+  b.addEventListener('focus',()=>orbit.classList.add('paused'));
+});
+function applyReducedMotion(){
+  if(reducedMotion.matches){
+    orbit.classList.add('flat');orbitScene.style.transform='';
+    orbitToggle.textContent='3D off';orbitToggle.setAttribute('aria-pressed','true');
+  }
+}
+applyReducedMotion();
+if(reducedMotion.addEventListener) reducedMotion.addEventListener('change',applyReducedMotion);
+orbitToggle.onclick=()=>{
+  const off=orbit.classList.toggle('flat');
+  if(off) orbitScene.style.transform='';
+  orbitToggle.textContent=off?'3D off':'3D on';
+  orbitToggle.setAttribute('aria-pressed',String(off));
+};
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
+orbit.addEventListener('pointermove',e=>{
+  if(reducedMotion.matches||orbit.classList.contains('flat')||!finePointer.matches) return;
+  const r=orbit.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  orbitScene.style.transform=`perspective(900px) rotateY(${(x*7).toFixed(2)}deg) rotateX(${(-y*6).toFixed(2)}deg)`;
+});
+orbit.addEventListener('pointerleave',()=>{orbitScene.style.transform='';});
 const _render=render;
-render=function(){_render(); if(current) orbit.dataset.state=current.status;};
+render=function(){_render(); if(current) setOrbitState(current.status);};
 render();
 </script>
 </body>
