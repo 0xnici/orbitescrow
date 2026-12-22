@@ -222,6 +222,24 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .proof-strip a:active{transform:scale(.97)}
 .proof-strip a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .proof-strip a span{color:var(--cyan);font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.verify-panel{margin-top:16px;border:1px solid #42d9ff3d;border-radius:18px;padding:16px;background:linear-gradient(160deg,#42d9ff14,#8667ff12),#0b1426cc}
+.verify-panel h2{font-size:16px;margin:0 0 6px}
+.verify-panel .vp-note{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.5}
+.verify-btn{min-height:44px;padding:11px 18px;border-radius:999px;border:1px solid #42d9ff88;background:#42d9ff22;color:var(--txt);
+ font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:transform .2s ease-out,opacity .2s ease-out}
+.verify-btn:hover{transform:translateY(-1px)}
+.verify-btn:active{transform:scale(.97)}
+.verify-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.verify-btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.verify-results{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.verify-results li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;border:1px solid #ffffff1f;border-radius:12px;padding:10px 12px;background:#ffffff08;font-size:13.5px}
+.verify-results .vp-label{font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);min-width:92px}
+.verify-results .vp-value{font-weight:600;overflow-wrap:anywhere}
+.verify-results a{color:var(--cyan);min-height:44px;display:inline-flex;align-items:center}
+.verify-results a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.verify-status{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.verify-status .ok{color:var(--ok);font-weight:700}
+.verify-status .bad{color:var(--err);font-weight:700}
 @media(max-width:900px){
  .orbit3d{height:340px}.orbit3d .planet{width:96px;height:96px}
  .ra{width:270px;height:270px}.rb{width:214px;height:214px}.rc{width:158px;height:158px}
@@ -231,7 +249,7 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){
  .orbit3d .ring3d,.orb-face{animation:none!important}
- .orbit-scene,.orbit3d .planet,button.orb,.proof-strip a,.orbit-caption{transition:none!important}
+ .orbit-scene,.orbit3d .planet,button.orb,.proof-strip a,.orbit-caption,.verify-btn{transition:none!important}
 }
 </style>
 </head>
@@ -261,6 +279,16 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
         <a href="https://youtu.be/O60qH5RbnpA" target="_blank" rel="noopener"><span>Watch</span>Video demo: 44 seconds</a>
       </nav>
       <p class="small mut" style="margin-top:10px">Proof above is Stellar testnet. This page preview is a demo and moves no funds.</p>
+      <section class="verify-panel" aria-labelledby="verify-title">
+        <h2 id="verify-title">Verify on testnet, live</h2>
+        <p class="vp-note">Read-only check against the public Stellar testnet. No wallet, no signing, no funds move.
+        One click reads the demo account balances, the fund, proof, and release transactions, and the latest ledger.</p>
+        <button type="button" class="verify-btn" id="verify-btn">Verify on testnet</button>
+        <div id="verify-out" aria-live="polite">
+          <p class="verify-status" id="verify-status">Not checked yet. Source: horizon-testnet.stellar.org (Horizon API).</p>
+          <ul class="verify-results" id="verify-results" hidden></ul>
+        </div>
+      </section>
     </div>
     <div class="orbit3d" id="orbit3d" data-state="Funded">
       <div class="orbit-scene" id="orbit-scene">
@@ -537,6 +565,74 @@ $('load-sample').onclick=async()=>{
   current.proofAt=new Date().toLocaleString('en-GB');
   DemoAdapter.proof(current, await sha('https://example.com/final-logo.svg'));
   render(); show('dash');
+};
+// Live testnet verification panel. Read-only Horizon GET requests, per official
+// Stellar docs: /accounts/{id} balances, /transactions/{hash} successful and
+// ledger, /ledgers?order=desc&limit=1 latest ledger. No wallet, no signing.
+const HORIZON='https://horizon-testnet.stellar.org';
+const VERIFY_ITEMS=[
+  {label:'Client',kind:'account',id:'GDBL3LQKNEVVY44BQINI76XBKIGDCMJJVZLYU5XXWOYEH7YRFBAZDEEL',
+   explorer:'https://stellar.expert/explorer/testnet/account/GDBL3LQKNEVVY44BQINI76XBKIGDCMJJVZLYU5XXWOYEH7YRFBAZDEEL'},
+  {label:'Creator',kind:'account',id:'GBWJSTAMWNI47WH7TGK6FWDI2CVOORAB72M6ORBFU56UYFCLR4CJEJ3Q',
+   explorer:'https://stellar.expert/explorer/testnet/account/GBWJSTAMWNI47WH7TGK6FWDI2CVOORAB72M6ORBFU56UYFCLR4CJEJ3Q'},
+  {label:'Fund tx',kind:'tx',id:'05625c0428600da80d6b65389a55799de96ea2f21dc16882c0d841427244447b',
+   explorer:'https://stellar.expert/explorer/testnet/tx/05625c0428600da80d6b65389a55799de96ea2f21dc16882c0d841427244447b'},
+  {label:'Proof tx',kind:'tx',id:'527e63d58aa4c4d61a1c296f8cb04388f515c6108a2dff2aae6d7ca10f32cb6c',
+   explorer:'https://stellar.expert/explorer/testnet/tx/527e63d58aa4c4d61a1c296f8cb04388f515c6108a2dff2aae6d7ca10f32cb6c'},
+  {label:'Release tx',kind:'tx',id:'739608ac7b1abbe19a22c75cd797976fcf5975c63270369c7a6a86df0edc169b',
+   explorer:'https://stellar.expert/explorer/testnet/tx/739608ac7b1abbe19a22c75cd797976fcf5975c63270369c7a6a86df0edc169b'},
+  {label:'Latest ledger',kind:'ledger',id:'',explorer:'https://stellar.expert/explorer/testnet'}
+];
+async function horizonGet(path){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),10000);
+  try{
+    const r=await fetch(HORIZON+path,{signal:ctrl.signal,headers:{Accept:'application/json'}});
+    if(!r.ok) throw new Error('Horizon HTTP '+r.status);
+    return await r.json();
+  }finally{ clearTimeout(timer); }
+}
+async function verifyItem(item){
+  if(item.kind==='account'){
+    const d=await horizonGet('/accounts/'+item.id);
+    const native=(d.balances||[]).find(b=>b.asset_type==='native');
+    if(!native) throw new Error('no native balance in response');
+    return Number(native.balance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:7})+' XLM';
+  }
+  if(item.kind==='tx'){
+    const d=await horizonGet('/transactions/'+item.id);
+    return (d.successful?'Successful':'Failed')+' in ledger '+Number(d.ledger).toLocaleString('en-US');
+  }
+  const d=await horizonGet('/ledgers?order=desc&limit=1');
+  const rec=d&&d._embedded&&d._embedded.records&&d._embedded.records[0];
+  if(!rec) throw new Error('no ledger record in response');
+  return '#'+Number(rec.sequence).toLocaleString('en-US')+' closed '+rec.closed_at;
+}
+$('verify-btn').onclick=async()=>{
+  const btn=$('verify-btn'),status=$('verify-status'),list=$('verify-results');
+  btn.disabled=true; btn.textContent='Checking testnet...';
+  status.textContent='Reading horizon-testnet.stellar.org. Read-only, no wallet, no funds move.';
+  list.hidden=false; list.innerHTML='';
+  const rows=VERIFY_ITEMS.map(item=>{
+    const li=document.createElement('li');
+    li.innerHTML='<span class="vp-label"></span><span class="vp-value">Checking...</span><a target="_blank" rel="noopener">Explorer</a>';
+    li.querySelector('.vp-label').textContent=item.label;
+    li.querySelector('a').href=item.explorer;
+    li.querySelector('a').setAttribute('aria-label','Open '+item.label+' on Stellar Expert testnet explorer');
+    list.appendChild(li);
+    return li.querySelector('.vp-value');
+  });
+  const results=await Promise.allSettled(VERIFY_ITEMS.map(verifyItem));
+  let okCount=0;
+  results.forEach((res,i)=>{
+    if(res.status==='fulfilled'){ rows[i].textContent=res.value; okCount++; }
+    else rows[i].textContent='Check failed: '+(res.reason&&res.reason.name==='AbortError'?'timed out after 10 seconds':(res.reason&&res.reason.message)||'network error');
+  });
+  const when=new Date().toLocaleString('en-GB',{timeZoneName:'short'});
+  status.innerHTML=okCount===VERIFY_ITEMS.length
+    ? '<span class="ok">All '+okCount+' checks passed.</span> Checked '+when+' via horizon-testnet.stellar.org. Read-only: no wallet connected, no funds moved.'
+    : '<span class="bad">'+okCount+' of '+VERIFY_ITEMS.length+' checks passed.</span> Checked '+when+' via horizon-testnet.stellar.org. The demo above still works; try again when the network responds.';
+  btn.disabled=false; btn.textContent='Verify again';
 };
 const orbit=document.getElementById('orbit3d');
 const orbitScene=document.getElementById('orbit-scene');

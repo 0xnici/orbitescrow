@@ -53,6 +53,11 @@ anywhere.
   hashes, and demo accounts, loaded by the UI so judges can jump from the
   demo to the real on-chain proof. No Stellar SDK or API key is needed to
   run the demo; verification happens through the public explorer links.
+- Live verification panel in `web/index.html`: one click reads the demo
+  client and creator balances, the fund, proof, and release transaction
+  status, and the latest ledger straight from Horizon testnet
+  (https://horizon-testnet.stellar.org), each with an explorer link.
+  It is read-only: no wallet, no signing, no funds move.
 - Native XLM on testnet is the Stellar Asset Contract
   `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`.
 
@@ -135,21 +140,44 @@ demo labels and the deployed testnet contract in the security section.
 1:15 Explorer link: contract ID and fund, proof, release transactions.
 1:30 Close: repo, tests, README commands reproduce everything.
 
-## Next steps
+## Roadmap
+
+What already runs today is everything above: the deployed Soroban
+contract, the demo UI, the live read-only verification panel, and the
+8 Rust tests. What follows is not built yet. It is the direction,
+stated separately so judges can tell shipped work from plans.
 
 Current limitations, stated plainly: escrows live in instance storage
 rather than per-escrow persistent storage, the token is accepted per
 call without an allowlist, and after proof the client can delay release
-because there is no auto-release yet. The planned fixes, in order:
+because there is no auto-release yet.
+
+Next step, milestone escrow with a review window: split one job into
+milestones, each with its own proof hash. After proof, the client has a
+fixed review window to release or dispute. If the client goes quiet,
+the creator can claim the milestone after the window, so silence cannot
+hold payment hostage. This follows the pattern proven by milestone
+escrow designs on other chains, used here as reference patterns only:
+ChainLancer on Ethereum
+(https://michael-wzl.github.io/portfolio/portfolio-5/) and a
+milestone escrow on Base (https://github.com/danolekh/milestone-escrow)
+both pair milestone releases with a review window and an auto-claim
+path. OrbitEscrow has not built this yet; the deployed contract is the
+single-payment version described above.
+
+Longer term, dispute resolution on proof evidence: today the public
+proof hash is the evidence and there is no arbiter. The planned design
+adds an optional arbiter who can only split or refund between the two
+parties, never withdraw to itself, deciding from the on-chain proof
+hash and delivery record.
+
+Supporting fixes, in order:
 
 - Persistent storage per escrow with TTL extension on every touch.
 - Token allowlist so only approved assets can fund an escrow.
-- Auto-release after a review window once proof is submitted.
 - Wallet signing in the web UI so clients and creators transact from the
   browser instead of the labelled demo mode.
 - Stablecoin support (for example testnet USDC) next to native XLM.
-- An optional arbiter role for disputed deliveries, designed so the
-  arbiter can only split or refund, never withdraw to itself.
 - Creator reputation from completed escrows, readable by other contracts.
 
 ## License
