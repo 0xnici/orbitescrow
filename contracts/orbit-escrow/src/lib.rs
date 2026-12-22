@@ -220,4 +220,29 @@ mod test {
         let id = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
         assert!(client.try_release(&id).is_err());
     }
+
+    #[test]
+    fn terminal_states_cannot_transition_again() {
+        let (env, client, payer, creator, token) = setup();
+        let proof = BytesN::from_array(&env, &[9u8; 32]);
+
+        // Released is final: no second release, no refund after proof.
+        let id = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
+        client.submit_proof(&id, &proof);
+        assert!(client.try_refund(&id).is_err());
+        client.release(&id);
+        assert!(client.try_release(&id).is_err());
+        assert!(client.try_submit_proof(&id, &proof).is_err());
+
+        // Proof after the deadline is rejected, timeout refund still works.
+        let late = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
+        env.ledger().with_mut(|l| l.timestamp = 2_001);
+        assert!(client.try_submit_proof(&late, &proof).is_err());
+        client.claim_timeout_refund(&late);
+        assert!(client.try_claim_timeout_refund(&late).is_err());
+
+        // Unknown escrow IDs are rejected everywhere.
+        assert!(client.try_get_escrow(&999).is_err());
+        assert!(client.try_release(&999).is_err());
+    }
 }
