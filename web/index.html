@@ -251,6 +251,192 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
  .orbit3d .ring3d,.orb-face{animation:none!important}
  .orbit-scene,.orbit3d .planet,button.orb,.proof-strip a,.orbit-caption,.verify-btn{transition:none!important}
 }
+
+/* hero canvas 3D v3: planet sphere, perspective rings with occlusion,
+   depth-scaled orbs, parallax starfield. DOM orbs stay 52px buttons. */
+#orbit-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orbit3d.canvas-on::before{display:none}
+.orbit3d.canvas-on .planet,.orbit3d.canvas-on .ring3d{display:none}
+.orbit3d.canvas-on button.orb{left:0;top:0;right:auto;bottom:auto;will-change:transform;transition:opacity .2s ease-out}
+.orbit3d.canvas-on .orb-face{animation:none;will-change:transform}
+.orbit3d.canvas-on button.orb:hover{transform:none}
+.orbit3d.canvas-on .orb-face{display:none}
+.orbit3d.canvas-on button.orb[aria-pressed="true"]{outline:none}
+.orbit3d.canvas-on button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;background:#42d9ff1f}
+
+/* hero blend pass: orbit melts into the page background, no box.
+   Canvas is larger than the orbit area and transparent, edges fade
+   out with a radial mask, nebula and stars spread across the hero. */
+html,body{overflow-x:clip}
+.hero{position:relative}
+.hero::before{content:'';position:absolute;inset:-70px -90px;pointer-events:none;z-index:0;
+ background:
+ radial-gradient(560px 380px at 82% 30%,#8667ff2b,transparent 70%),
+ radial-gradient(520px 360px at 58% 78%,#3478f624,transparent 70%),
+ radial-gradient(420px 300px at 18% 18%,#42d9ff14,transparent 72%);
+ -webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 72%);
+ mask-image:radial-gradient(70% 70% at 50% 50%,#000 30%,transparent 72%)}
+.hero>*{position:relative;z-index:1}
+.hero>div:first-child{z-index:2}
+.orbit3d{background:transparent;border:0;border-radius:0;overflow:visible}
+.orbit3d::after{display:none}
+.orbit-scene{overflow:visible}
+#orbit-canvas{inset:-110px -150px;width:calc(100% + 300px);height:calc(100% + 220px);
+ pointer-events:none;
+ -webkit-mask-image:radial-gradient(68% 68% at 50% 50%,#000 34%,transparent 74%);
+ mask-image:radial-gradient(68% 68% at 50% 50%,#000 34%,transparent 74%)}
+@media(max-width:900px){
+ .hero::before{inset:-50px -40px}
+ #orbit-canvas{inset:-80px -56px;width:calc(100% + 112px);height:calc(100% + 160px)}
+}
+
+/* DOM fallback planet matches the larger, lifted canvas system. */
+.orbit3d .planet{width:171px;height:171px;transform:translateY(-23px)}
+@media(max-width:900px){.orbit3d .planet{width:129px;height:129px;transform:translateY(-17px)}}
+
+/* typography upgrade pass: same four families, used with more intent.
+   Orbitron carries display, Chakra Petch labels and actions, Plus
+   Jakarta Sans body copy, Space Mono numbers and status. */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.brand{font-weight:800;font-size:21px;letter-spacing:.045em}
+.navlinks a{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;
+ letter-spacing:.09em;text-transform:uppercase}
+.badge{font-family:'Space Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.01em}
+.kicker{display:flex;align-items:center;gap:12px;font-family:'Chakra Petch',sans-serif;
+ font-size:12.5px;font-weight:700;letter-spacing:.32em}
+.kicker::before{content:'';width:30px;height:1px;flex:none;
+ background:linear-gradient(90deg,transparent,var(--cyan))}
+.hero h1{font-weight:800;font-size:clamp(36px,4.6vw,66px);line-height:1.05;
+ letter-spacing:.004em;margin:18px 0 20px;text-wrap:balance}
+.hero h1 em{filter:drop-shadow(0 0 18px #42d9ff33)}
+.lead{font-size:18px;line-height:1.72;color:#C6D4E8;max-width:54ch;margin:0}
+.hero .small{font-size:13.5px;line-height:1.7;color:#A9BCD4;max-width:58ch}
+.btn{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:15px;
+ letter-spacing:.045em;padding:14px 25px}
+.cta{margin-top:30px}
+.proof-strip a{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.02em}
+.proof-strip a span{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;
+ font-size:10.5px;letter-spacing:.14em}
+.verify-panel h2{font-weight:700;font-size:17px;letter-spacing:.03em}
+.verify-panel .vp-note{font-size:13.5px;line-height:1.65;color:#BCCCE2}
+.verify-btn{letter-spacing:.05em}
+.verify-status{font-family:'Space Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.65}
+.verify-results .vp-value{font-family:'Space Mono',ui-monospace,monospace;font-size:12.5px}
+.orbit-caption{font-size:13.5px;line-height:1.55;color:#BCCCE2}
+.orbit-caption strong{font-family:'Chakra Petch',sans-serif;letter-spacing:.03em}
+.orbit-toggle{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase}
+.sec-h{font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:.01em;line-height:1.15}
+.sec-p{font-size:16px;line-height:1.7;color:#BCCCE2}
+.tl b{font-family:'Space Mono',ui-monospace,monospace;font-weight:700;font-size:12px;letter-spacing:.16em}
+.tl h3,.card h3{font-family:'Chakra Petch',sans-serif;font-weight:700;letter-spacing:.015em}
+@media(max-width:900px){
+ .kicker{font-size:11px;letter-spacing:.13em;gap:9px}
+ .kicker::before{width:18px}
+ .hero h1{font-size:clamp(36px,10.5vw,44px);line-height:1.1;margin:14px 0 16px}
+ .lead{font-size:16px;line-height:1.68}
+ .cta{margin-top:24px}
+ .orbit-caption{font-size:13px}
+}
+
+/* top-space pass: bigger orbit fills the upper hero, no empty shelf.
+   Tighter top padding, orbit column starts with the eyebrow, nebula
+   and glow spread to the top edge instead of pooling mid-hero. */
+.hero{padding-top:20px;align-items:start}
+.orbit3d{margin-top:2px}
+.hero::before{inset:-120px -90px -70px;
+ background:
+ radial-gradient(640px 420px at 84% 2%,#8667ff38,transparent 70%),
+ radial-gradient(520px 360px at 58% 78%,#3478f624,transparent 70%),
+ radial-gradient(460px 320px at 14% 0%,#42d9ff1c,transparent 72%);
+ -webkit-mask-image:radial-gradient(78% 78% at 50% 42%,#000 34%,transparent 78%);
+ mask-image:radial-gradient(78% 78% at 50% 42%,#000 34%,transparent 78%)}
+@media(max-width:900px){
+ .hero{padding-top:8px}
+ .orbit3d{margin-top:14px}
+ .hero::before{inset:-90px -40px -50px}
+}
+
+/* full deep-space orbital theme: white starfield overlay spreads
+   across the whole page and connects hero to the sections below,
+   fading out at the bottom. One visual language everywhere:
+   space-dark surfaces, cyan/violet accents, soft glow. */
+body{background:
+ radial-gradient(1100px 620px at 88% -6%,#8667ff26,transparent 65%),
+ radial-gradient(900px 560px at 4% 22%,#3478f61f,transparent 65%),
+ radial-gradient(1000px 700px at 70% 78%,#42d9ff14,transparent 65%),
+ linear-gradient(180deg,#070d1d 0%,#050914 46%,#04070f 100%)}
+.wrap{position:relative}
+.wrap::before{content:'';position:absolute;inset:-40px -50vw 0;pointer-events:none;z-index:0;
+ background-image:
+  radial-gradient(2.2px 2.2px at 24px 38px,#ffffffff,transparent 60%),
+  radial-gradient(1.5px 1.5px at 132px 96px,#ffffffc9,transparent 60%),
+  radial-gradient(2.6px 2.6px at 218px 24px,#eaf7ffff,transparent 60%),
+  radial-gradient(1.4px 1.4px at 286px 148px,#ffffffb3,transparent 60%),
+  radial-gradient(1.9px 1.9px at 64px 196px,#f2eaffd9,transparent 60%),
+  radial-gradient(1.3px 1.3px at 176px 236px,#ffffffa6,transparent 60%),
+  radial-gradient(2.4px 2.4px at 322px 268px,#ffffffe6,transparent 60%),
+  radial-gradient(1.6px 1.6px at 96px 318px,#d8f2ffc9,transparent 60%),
+  radial-gradient(1.4px 1.4px at 248px 356px,#ffffffbf,transparent 60%),
+  radial-gradient(2px 2px at 356px 398px,#ffffffd9,transparent 60%),
+  radial-gradient(1.3px 1.3px at 42px 438px,#ffffff99,transparent 60%),
+  radial-gradient(1.7px 1.7px at 196px 474px,#e9e0ffc2,transparent 60%),
+  radial-gradient(1.2px 1.2px at 150px 60px,#ffffff8c,transparent 60%),
+  radial-gradient(1.8px 1.8px at 368px 120px,#ffffffcc,transparent 60%),
+  radial-gradient(1.2px 1.2px at 18px 286px,#ffffff80,transparent 60%),
+  radial-gradient(1.5px 1.5px at 300px 452px,#cfeeffb3,transparent 60%);
+ background-size:300px 380px;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 99%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 99%)}
+.wrap>*{position:relative;z-index:1}
+section{position:relative}
+.sec-h{position:relative;padding-top:6px}
+.sec-h::before{content:'';position:absolute;top:-8px;left:0;width:54px;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,var(--cyan),transparent);box-shadow:0 0 12px #42d9ff88}
+.card,.panel,.tl,.stat,.txsum div,.side,.verify-panel{
+ background:linear-gradient(165deg,#42d9ff10,#8667ff0d 55%,transparent),#0a1326d9;
+ border-color:#7dd7ff2b;box-shadow:0 18px 44px #00000055,inset 0 1px 0 #ffffff14;
+ backdrop-filter:blur(6px)}
+.card h3,.tl h3,.panel h2,.panel h3{color:#EDF4FF}
+.tl::before{background:radial-gradient(circle at 35% 30%,#9fd8ff,#3478F6 60%,#16243A);
+ box-shadow:0 0 16px #42d9ff88;border-color:#42d9ff66}
+.badge,.chip{background:#0d1830cc;border-color:#7dd7ff33;backdrop-filter:blur(4px)}
+.btn{box-shadow:0 12px 34px #3478f65e,0 0 0 1px #ffffff22 inset}
+.btn.ghost{background:#0d1830b8;border:1px solid #7dd7ff3d;backdrop-filter:blur(4px)}
+input,textarea,select{background:#060c1acc;border-color:#7dd7ff2e}
+input:focus,textarea:focus,select:focus{outline:2px solid #42d9ff99;outline-offset:1px;border-color:#42d9ff88}
+label{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.03em}
+table{border-collapse:separate;border-spacing:0}
+th{font-family:'Space Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.1em;
+ text-transform:uppercase;color:#9fd8ff;border-bottom:1px solid #42d9ff3d}
+td{border-bottom:1px solid #ffffff14}
+.side button{font-family:'Chakra Petch',sans-serif;font-weight:600;letter-spacing:.02em;min-height:44px}
+.side button:hover,.side button.active{background:linear-gradient(90deg,#42d9ff22,#8667ff1c);color:#EDF4FF}
+.log{background:#040916e6;border-color:#35d69a38;box-shadow:inset 0 0 34px #35d69a12}
+details{background:#0a1326b8;border-color:#7dd7ff26;backdrop-filter:blur(4px)}
+.empty{background:#0a132699;border-color:#7dd7ff33}
+.proofbox{background:#060c1acc;border-color:#42d9ff30}
+@media(max-width:900px){
+ .wrap::before{inset:-30px -24px 0;background-size:260px 340px}
+}
+
+/* proportional composition pass: planet centred in a measured orbit
+   zone, whole outer trajectory inside the hero below the nav, caption
+   and toggle aligned in one footer row under the orbit. The faint
+   page grid is removed, starfield and nebula carry the background. */
+body::before{display:none}
+.orbit3d{height:486px;margin-top:4px}
+.orbit-footer{position:absolute;left:0;right:0;bottom:0;z-index:6;
+ display:flex;gap:12px;align-items:stretch}
+.orbit-caption{position:static;flex:1 1 auto;max-width:none;margin:0;min-height:76px}
+.orbit-toggle{position:static;flex:0 0 92px;align-self:center;min-height:48px;border-radius:999px}
+.orbit3d .planet{width:150px;height:150px;top:0;bottom:104px;transform:none}
+@media(max-width:900px){
+ .orbit3d{height:452px;margin-top:18px}
+ .orbit-caption{min-height:88px}
+ .orbit-toggle{flex-basis:84px}
+ .orbit3d .planet{width:112px;height:112px;bottom:118px}
+}
 </style>
 </head>
 <body>
@@ -292,6 +478,7 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
     </div>
     <div class="orbit3d" id="orbit3d" data-state="Funded">
       <div class="orbit-scene" id="orbit-scene">
+        <canvas id="orbit-canvas" aria-hidden="true"></canvas>
         <div class="ring3d ra"></div><div class="ring3d rb"></div><div class="ring3d rc"></div>
         <div class="planet" aria-hidden="true">XLM</div>
       </div>
@@ -299,8 +486,10 @@ button.orb:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
         <button type="button" class="orb o2" data-orbit-state="ProofSubmitted" aria-pressed="false" aria-label="Show Proof state: creator delivery hash submitted, demo preview"><span class="orb-face"><i></i>Proof</span></button>
         <button type="button" class="orb o3" data-orbit-state="Released" aria-pressed="false" aria-label="Show Release state: payment released to creator, demo preview"><span class="orb-face"><i></i>Release</span></button>
         <button type="button" class="orb o4" data-orbit-state="Refunded" aria-pressed="false" aria-label="Show Refund state: funds returned to client, demo preview"><span class="orb-face"><i></i>Refund</span></button>
-      <p class="orbit-caption" id="orbit-caption" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong>Lock:</strong> client funds sit in the contract, not with either side. Demo preview, testnet proof linked on this page.</p>
-      <button type="button" class="orbit-toggle" id="orbit-toggle" aria-pressed="false">3D on</button>
+      <div class="orbit-footer">
+        <p class="orbit-caption" id="orbit-caption" aria-live="polite"><span class="dot" aria-hidden="true"></span><strong>Lock:</strong> client funds sit in the contract, not with either side. Demo preview, testnet proof linked on this page.</p>
+        <button type="button" class="orbit-toggle" id="orbit-toggle" aria-pressed="false">3D on</button>
+      </div>
     </div>
   </header>
 
@@ -645,24 +834,56 @@ const orbitCaptions={
   Released:'<span class="dot" aria-hidden="true"></span><strong>Release:</strong> client approval moves the XLM to the creator. Demo preview, no funds move here.',
   Refunded:'<span class="dot" aria-hidden="true"></span><strong>Refund:</strong> deadline passes with no proof, funds return to the client. Demo preview.'
 };
+/* Canvas 3D hero, ported from the demo video v3 renderer: sphere-shaded
+   planet, perspective ellipse rings split back/front for occlusion, orbs
+   scaled and dimmed by depth with trails, 3-layer parallax starfield,
+   nebula, occasional shooting star. No external library. */
+const ORBIT_STATES=['Funded','ProofSubmitted','Released','Refunded'];
+const ORB_DEFS=[ /* color, semi-major factor, inclination tiltX/tiltY,
+  mean motion rad/s, mean anomaly phase, eccentricity, periapsis direction.
+  Calm pass: one shared orbital direction, outer orbits slower, gentle
+  eccentricity, neighbouring inclinations so the four paths read as one
+  quiet planetary system instead of crossing decoration.
+  Proportional pass: phases spread about 90 degrees apart on screen,
+  ring spacing regular, periapsis directions aligned so the ellipses
+  nest cleanly instead of crossing. */
+  {rgb:[64,224,255],  rf:1.62, tx:0.88, ty:-0.06, sp:0.190, ph:3.16, e:0.07, om:-0.45},
+  {rgb:[255,196,64],  rf:2.02, tx:0.92, ty:-0.02, sp:0.165, ph:1.43, e:0.08, om:-0.30},
+  {rgb:[72,255,170],  rf:2.42, tx:0.96, ty:0.02,  sp:0.145, ph:6.05, e:0.06, om:-0.20},
+  {rgb:[255,110,110], rf:2.82, tx:1.00, ty:0.06,  sp:0.125, ph:4.66, e:0.09, om:-0.38}
+];
+const ORB_LABELS=['LOCK','PROOF','RELEASE','REFUND'];
+const PLANET_TINTS={Funded:[38,150,205],ProofSubmitted:[205,140,40],Released:[36,180,120],Refunded:[200,70,80]};
+const PLANET_GLOWS={Funded:[64,224,255],ProofSubmitted:[255,196,64],Released:[72,255,170],Refunded:[255,110,110]};
+const orbitBtns=[...document.querySelectorAll('[data-orbit-state]')];
+const canvas=document.getElementById('orbit-canvas');
+const ctx=canvas&&canvas.getContext?canvas.getContext('2d'):null;
+let activeIdx=0, planetTint=[...PLANET_TINTS.Funded], planetGlow=[...PLANET_GLOWS.Funded];
+let tintTarget=PLANET_TINTS.Funded, glowTarget=PLANET_GLOWS.Funded;
 function setOrbitState(state){
   if(!orbitCaptions[state]) return;
   orbit.dataset.state=state;
   orbitCaption.innerHTML=orbitCaptions[state];
-  document.querySelectorAll('[data-orbit-state]').forEach(b=>
-    b.setAttribute('aria-pressed',String(b.dataset.orbitState===state)));
+  activeIdx=ORBIT_STATES.indexOf(state);
+  tintTarget=PLANET_TINTS[state]; glowTarget=PLANET_GLOWS[state];
+  if(reducedMotion.matches){ planetTint=[...tintTarget]; planetGlow=[...glowTarget]; }
+  orbitBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.orbitState===state)));
 }
-document.querySelectorAll('[data-orbit-state]').forEach(b=>{
+let hoverPause=false, hoverIdx=-1;
+orbitBtns.forEach((b,bi)=>{
   b.addEventListener('click',()=>setOrbitState(b.dataset.orbitState));
   b.addEventListener('pointerdown',()=>orbit.classList.add('paused'));
   ['pointerup','pointercancel','pointerleave','blur'].forEach(ev=>
     b.addEventListener(ev,()=>orbit.classList.remove('paused')));
   b.addEventListener('focus',()=>orbit.classList.add('paused'));
+  b.addEventListener('pointerenter',()=>{hoverPause=true;hoverIdx=bi;});
+  b.addEventListener('pointerleave',()=>{hoverPause=false;hoverIdx=-1;});
 });
 function applyReducedMotion(){
   if(reducedMotion.matches){
     orbit.classList.add('flat');orbitScene.style.transform='';
     orbitToggle.textContent='3D off';orbitToggle.setAttribute('aria-pressed','true');
+    planetTint=[...tintTarget]; planetGlow=[...glowTarget];
   }
 }
 applyReducedMotion();
@@ -674,13 +895,299 @@ orbitToggle.onclick=()=>{
   orbitToggle.setAttribute('aria-pressed',String(off));
 };
 const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
+let parX=0,parY=0,parTX=0,parTY=0;
 orbit.addEventListener('pointermove',e=>{
   if(reducedMotion.matches||orbit.classList.contains('flat')||!finePointer.matches) return;
   const r=orbit.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-  orbitScene.style.transform=`perspective(900px) rotateY(${(x*7).toFixed(2)}deg) rotateX(${(-y*6).toFixed(2)}deg)`;
+  parTX=((e.clientX-r.left)/r.width-.5)*2; parTY=((e.clientY-r.top)/r.height-.5)*2;
+  if(!ctx) orbitScene.style.transform=`perspective(900px) rotateY(${(parTX*3.5).toFixed(2)}deg) rotateX(${(-parTY*3).toFixed(2)}deg)`;
 });
-orbit.addEventListener('pointerleave',()=>{orbitScene.style.transform='';});
+orbit.addEventListener('pointerleave',()=>{parTX=0;parTY=0;orbitScene.style.transform='';});
+if(ctx){
+  orbit.classList.add('canvas-on');
+  /* Canvas extends past the orbit box on every side so nebula, stars
+     and planet glow melt into the hero background. OW/OH is the orbit
+     area, OX/OY its offset inside the larger transparent canvas. */
+  let W=0,H=0,DPR=1,OW=0,OH=0,OX=0,OY=0;
+  function resize(){
+    const r=canvas.getBoundingClientRect(), o=orbit.getBoundingClientRect();
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=Math.max(280,r.width); H=Math.max(240,r.height);
+    OW=o.width; OH=o.height; OX=o.left-r.left; OY=o.top-r.top;
+    canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
+  }
+  resize();
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(orbit);
+  window.addEventListener('resize',resize);
+  /* seeded starfield, 3 parallax layers */
+  let seed=1234567; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  const starLayers=[0.25,0.55,1].map((f,li)=>({
+    f, stars:Array.from({length:[130,85,45][li]},()=>({
+      x:rnd(),y:rnd(),r:(0.6+rnd()*1.3)*(0.7+li*0.35),tw:rnd()*6.28,
+      c:['255,255,255','191,233,255','216,204,255'][Math.floor(rnd()*3)]}))
+  }));
+  const particles=Array.from({length:26},()=>({x:rnd(),y:rnd(),sp:0.4+rnd(),ph:rnd()*6.28}));
+  function ringBasis(tx,ty){
+    const cx=Math.cos(tx),sx=Math.sin(tx),cy=Math.cos(ty),sy=Math.sin(ty);
+    const rot=p=>{let[x,y,z]=p; const y2=y*cx-z*sx, z2=y*sx+z*cx; return [x*cy+z2*sy,y2,-x*sy+z2*cy];};
+    return [rot([1,0,0]),rot([0,0,1])];
+  }
+  /* Kepler ellipse: planet sits at one focus, satellite speeds up at
+     periapsis and slows at apoapsis. Mean anomaly M advances uniformly,
+     eccentric anomaly E solves E - e*sin(E) = M (Newton, 4 iterations). */
+  function keplerNu(M,e){
+    let E=M+e*Math.sin(M);
+    for(let i=0;i<4;i++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+    return 2*Math.atan2(Math.sqrt(1+e)*Math.sin(E/2),Math.sqrt(1-e)*Math.cos(E/2));
+  }
+  function ellipsePoint(cx,cy,a,e,om,tx,ty,nu){
+    const[u,v]=ringBasis(tx,ty);
+    const r=a*(1-e*e)/(1+e*Math.cos(nu));
+    const th=nu+om, ca=Math.cos(th), sa=Math.sin(th);
+    const px=(ca*u[0]+sa*v[0])*r, py=(ca*u[1]+sa*v[1])*r, pz=(ca*u[2]+sa*v[2])*r;
+    const f=900, s=f/(f-pz);
+    return {x:cx+px*s, y:cy+py*s, depth:pz/a, s, r};
+  }
+  function satPos(cx,cy,ring,M){
+    return ellipsePoint(cx,cy,ring.a,ring.e,ring.om,ring.tx,ring.ty,keplerNu(M,ring.e));
+  }
+  const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+  const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
+  /* Thin elegant astronomy orbit line, split back/front for occlusion. */
+  function drawOrbitLine(cx,cy,ring,color,front){
+    const N=220; let prev=null;
+    for(let i=0;i<=N;i++){
+      const nu=i/N*Math.PI*2;
+      const pt=ellipsePoint(cx,cy,ring.a,ring.e,ring.om,ring.tx,ring.ty,nu);
+      if(prev){
+        const d=(prev.depth+pt.depth)/2;
+        if(front?d>0.01:d<=0.01){
+          const k=0.35+0.65*((d+1)/2);
+          ctx.strokeStyle=rgba(color,0.035*k); ctx.lineWidth=1.6*pt.s; ctx.lineCap='round';
+          ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(pt.x,pt.y);ctx.stroke();
+          ctx.strokeStyle=rgba(mix(color,[255,255,255],0.25),0.16+0.30*k);
+          ctx.lineWidth=(0.55+0.45*((d+1)/2))*pt.s;
+          ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(pt.x,pt.y);ctx.stroke();
+        }
+      }
+      prev=pt;
+    }
+  }
+  function satRadius(p,i,R){
+    const o=ORB_DEFS[i];
+    const distScale=Math.pow((R*o.rf)/p.r,0.35);
+    return Math.max(8.5,Math.min(19,13.5*p.s*distScale*(R/56)));
+  }
+  function drawSatellite(p,i,R,t,label){
+    const o=ORB_DEFS[i], k=(p.depth+1)/2;
+    const sr=label?label.sr:satRadius(p,i,R);
+    const bright=0.30+0.70*k;
+    const glow=ctx.createRadialGradient(p.x,p.y,sr*0.4,p.x,p.y,sr*2.0);
+    glow.addColorStop(0,rgba(o.rgb,0.20*bright)); glow.addColorStop(1,rgba(o.rgb,0));
+    ctx.fillStyle=glow; ctx.beginPath();ctx.arc(p.x,p.y,sr*2.0,0,6.29);ctx.fill();
+    const g=ctx.createRadialGradient(p.x-sr*0.38,p.y-sr*0.42,sr*0.1,p.x,p.y,sr*1.15);
+    g.addColorStop(0,rgba(mix(o.rgb,[255,255,255],0.75),bright));
+    g.addColorStop(0.45,rgba(o.rgb,bright));
+    g.addColorStop(1,rgba(mix(o.rgb,[3,6,16],0.82),bright));
+    ctx.fillStyle=g; ctx.beginPath();ctx.arc(p.x,p.y,sr,0,6.29);ctx.fill();
+    ctx.strokeStyle=rgba(mix(o.rgb,[255,255,255],0.4),0.55*bright); ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(p.x,p.y,sr-0.5,Math.PI*0.7,Math.PI*1.8);ctx.stroke();
+    if(i===activeIdx){
+      const pulse=1+0.035*Math.sin(t*2.4);
+      ctx.strokeStyle='rgba(255,255,255,0.75)'; ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.arc(p.x,p.y,(sr+5)*pulse,0,6.29);ctx.stroke();
+    }else if(i===hoverIdx){
+      ctx.strokeStyle='rgba(255,255,255,0.42)'; ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.arc(p.x,p.y,sr+4,0,6.29);ctx.stroke();
+    }
+    /* label pill offset radially away from the planet, placed and
+       collision-checked before drawing; hidden when it would clash */
+    if(label&&label.visible){
+      ctx.font='700 10px "Chakra Petch", sans-serif';
+      try{ctx.letterSpacing='1px';}catch(e){}
+      ctx.fillStyle=`rgba(5,10,24,${0.62*bright+0.2})`;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(label.x-label.tw/2,label.y-label.th/2,label.tw,label.th,8);
+      else ctx.rect(label.x-label.tw/2,label.y-label.th/2,label.tw,label.th);
+      ctx.fill();
+      ctx.fillStyle=rgba(mix(o.rgb,[255,255,255],0.35),0.45+0.55*k);
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(ORB_LABELS[i],label.x,label.y+0.5);
+      try{ctx.letterSpacing='0px';}catch(e){}
+    }
+    return sr;
+  }
+  function drawPlanet(cx,cy,R,t){
+    const glow=ctx.createRadialGradient(cx,cy,R*0.6,cx,cy,R*3.6);
+    glow.addColorStop(0,rgba(planetGlow,0.20)); glow.addColorStop(0.45,rgba(planetGlow,0.07)); glow.addColorStop(1,rgba(planetGlow,0));
+    ctx.fillStyle=glow; ctx.beginPath();ctx.arc(cx,cy,R*3.6,0,6.29);ctx.fill();
+    const light=mix(planetTint,[255,255,255],0.62), mid=planetTint,
+          dark=mix(planetTint,[4,8,20],0.78), term=mix(planetTint,[2,4,12],0.92);
+    const g=ctx.createRadialGradient(cx-R*0.42,cy-R*0.46,R*0.1,cx,cy,R*1.12);
+    g.addColorStop(0,rgba(light,1)); g.addColorStop(0.38,rgba(mid,1));
+    g.addColorStop(0.78,rgba(dark,1)); g.addColorStop(1,rgba(term,1));
+    ctx.fillStyle=g; ctx.beginPath();ctx.arc(cx,cy,R,0,6.29);ctx.fill();
+    ctx.save(); ctx.beginPath();ctx.arc(cx,cy,R,0,6.29);ctx.clip();
+    ctx.strokeStyle='rgba(255,255,255,0.10)'; ctx.lineWidth=R*0.10;
+    [-0.45,-0.12,0.24,0.58].forEach((o,i)=>{
+      ctx.beginPath();
+      ctx.ellipse(cx,cy+o*R,R*1.02,R*0.30,0.12,Math.PI*0.08,Math.PI*0.92);
+      ctx.strokeStyle=`rgba(255,255,255,${0.05+0.02*(i%2)})`; ctx.stroke();
+    });
+    const sh=ctx.createRadialGradient(cx+R*0.75,cy+R*0.8,R*0.1,cx+R*0.4,cy+R*0.45,R*1.5);
+    sh.addColorStop(0,'rgba(0,0,0,0.55)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=sh; ctx.fillRect(cx-R,cy-R,R*2,R*2);
+    const spec=ctx.createRadialGradient(cx-R*0.40,cy-R*0.46,0,cx-R*0.40,cy-R*0.46,R*0.42);
+    spec.addColorStop(0,'rgba(255,255,255,0.75)'); spec.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=spec; ctx.beginPath();ctx.arc(cx-R*0.40,cy-R*0.46,R*0.42,0,6.29);ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle=rgba(planetGlow,0.60); ctx.lineWidth=1.2;
+    ctx.shadowColor=rgba(planetGlow,0.65); ctx.shadowBlur=8;
+    ctx.beginPath();ctx.arc(cx,cy,R-0.8,Math.PI*0.65,Math.PI*1.75);ctx.stroke();
+    ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(240,252,255,0.96)';
+    ctx.font=`800 ${Math.round(R*0.40)}px Orbitron, sans-serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    try{ctx.letterSpacing='3px';}catch(e){}
+    ctx.fillText('XLM',cx,cy+1);
+    try{ctx.letterSpacing='0px';}catch(e){}
+  }
+  let simT=0, lastTs=null, speedF=1, shoot=null, nextShoot=3.5;
+  function frame(ts){
+    requestAnimationFrame(frame);
+    if(lastTs===null) lastTs=ts;
+    const dt=Math.min(0.05,(ts-lastTs)/1000); lastTs=ts;
+    const flat=orbit.classList.contains('flat')||reducedMotion.matches;
+    const target=flat?0:(hoverPause||orbit.classList.contains('paused'))?0.05:1;
+    speedF=flat?0:speedF+(target-speedF)*Math.min(1,dt*3.5);
+    if(!flat) simT+=dt*speedF;
+    if(!flat){parX+=(parTX-parX)*Math.min(1,dt*4); parY+=(parTY-parY)*Math.min(1,dt*4);}
+    if(!flat){ planetTint=mix(planetTint,tintTarget,Math.min(1,dt*4)); planetGlow=mix(planetGlow,glowTarget,Math.min(1,dt*4)); }
+    const t=simT;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    /* Proportional pass: planet exactly centred in the orbit zone
+       (hero column width, height above the caption footer row), and
+       the radius is fitted from that zone so the outermost trajectory
+       plus satellite and label margins stay inside it, below the nav. */
+    const footerEl=orbit.querySelector('.orbit-footer');
+    const reserve=(footerEl?footerEl.offsetHeight:76)+18;
+    const zoneH=Math.max(260,OH-reserve);
+    const cx=OX+OW/2+parX*3, cy=OY+zoneH/2+parY*2.5;
+    const outer=ORB_DEFS[3];
+    const fitX=(OW/2-30)/(outer.rf*(1+outer.e));
+    const fitY=(zoneH/2-34)/(outer.rf*(1+outer.e)*0.86);
+    const R=Math.max(44,Math.min(72,fitX,fitY));
+    /* nebula spreads past the old orbit box into the whole hero */
+    [[0.86,0.10,0.72,[134,103,255],0.13],[0.06,0.92,0.68,[52,120,246],0.11],[0.5,0.5,0.55,planetGlow,0.07]].forEach(([fx,fy,fr,c,a])=>{
+      const nx=W*fx-parX*10, ny=H*fy-parY*8, nr=Math.max(W,H)*fr;
+      const ng=ctx.createRadialGradient(nx,ny,0,nx,ny,nr);
+      ng.addColorStop(0,rgba(c,a)); ng.addColorStop(1,rgba(c,0));
+      ctx.fillStyle=ng; ctx.fillRect(0,0,W,H);
+    });
+    /* stars + particles, density thins out toward the canvas edges
+       so the field dissolves into the page instead of stopping */
+    const edgeFade=(x,y)=>{
+      const d=Math.min(x,y,W-x,H-y)/(0.22*Math.min(W,H));
+      const u=Math.max(0,Math.min(1,d)); return u*u*(3-2*u);
+    };
+    starLayers.forEach(layer=>{
+      layer.stars.forEach(s=>{
+        const x=((s.x*W-parX*16*layer.f+t*3*layer.f)%W+W)%W;
+        const y=((s.y*H-parY*11*layer.f)%H+H)%H;
+        const a=(0.35+0.65*Math.abs(Math.sin(t*0.9+s.tw)))*edgeFade(x,y);
+        ctx.fillStyle=`rgba(${s.c},${(a*(0.35+0.65*layer.f)).toFixed(3)})`;
+        ctx.beginPath();ctx.arc(x,y,s.r,0,6.29);ctx.fill();
+      });
+    });
+    particles.forEach(p=>{
+      const x=((p.x*W+t*7*p.sp)%W+W)%W, y=p.y*H+Math.sin(t*0.7+p.ph)*9;
+      ctx.fillStyle=`rgba(170,230,255,${((0.16+0.30*Math.sin(t*1.3+p.ph)**2)*edgeFade(x,y)).toFixed(3)})`;
+      ctx.beginPath();ctx.arc(x,y,1.4*p.sp,0,6.29);ctx.fill();
+    });
+    /* shooting star */
+    if(!flat&&t>nextShoot&&!shoot){ shoot={t0:t,x:W*(0.25+rnd()*0.6),y:H*0.08+rnd()*H*0.2}; nextShoot=t+11+rnd()*8; }
+    if(shoot){
+      const u=(t-shoot.t0)/0.9;
+      if(u>=1) shoot=null;
+      else{
+        const sx=shoot.x-u*W*0.34, sy=shoot.y+u*H*0.20, a=Math.sin(u*Math.PI);
+        const lg=ctx.createLinearGradient(sx,sy,sx+70,sy-41);
+        lg.addColorStop(0,`rgba(255,255,255,${0.45*a})`); lg.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.strokeStyle=lg; ctx.lineWidth=1.2; ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+70,sy-41);ctx.stroke();
+      }
+    }
+    const rings=ORB_DEFS.map((o,i)=>({
+      a:R*o.rf, e:o.e, om:o.om,
+      tx:o.tx+Math.sin(t*0.08+i*1.7)*0.012,
+      ty:o.ty+Math.cos(t*0.07+i*2.1)*0.014,
+      M:o.ph+t*o.sp
+    }));
+    const satDraw=rings.map(r=>satPos(cx,cy,r,r.M));
+    /* back orbit lines, then back satellites: planet occludes both */
+    rings.forEach((r,i)=>drawOrbitLine(cx,cy,r,ORB_DEFS[i].rgb,false));
+    /* trails: fixed time steps in mean anomaly, so spacing itself shows
+       Kepler speed: stretched near periapsis, bunched near apoapsis */
+    satDraw.forEach((p,i)=>{
+      const o=ORB_DEFS[i], r=rings[i], front=p.depth>0;
+      for(let k=14;k>0;k--){
+        const q=satPos(cx,cy,r,r.M-Math.sign(o.sp)*k*0.018);
+        if((q.depth>0)!==front) continue;
+        if(q.depth<=0&&(q.x-cx)**2+(q.y-cy)**2<R*R) continue;
+        const u=1-k/14;
+        ctx.fillStyle=rgba(o.rgb,0.12*u*u*((q.depth+1)/2+0.3));
+        ctx.beginPath();ctx.arc(q.x,q.y,(0.8+2.4*u)*q.s*(R/62),0,6.29);ctx.fill();
+      }
+    });
+    /* Label placement: radially outward from the planet, clamped inside
+       the orbit zone, then collision-checked. Active and hovered labels
+       win; a non-active label that would clash with another label or
+       the planet disc hides until the satellites spread out again. */
+    ctx.font='700 10px "Chakra Petch", sans-serif';
+    const labelInfos=satDraw.map((p,i)=>{
+      const sr=satRadius(p,i,R);
+      const dx=p.x-cx, dy=p.y-cy, d=Math.hypot(dx,dy)||1;
+      const tw=ctx.measureText(ORB_LABELS[i]).width+18, th=18;
+      const off=sr+9+(tw/2)*Math.abs(dx/d)+(th/2)*Math.abs(dy/d);
+      let lx=p.x+dx/d*off, ly=p.y+dy/d*off;
+      lx=Math.max(OX+tw/2+2,Math.min(OX+OW-tw/2-2,lx));
+      ly=Math.max(OY+th/2+2,Math.min(OY+zoneH-th/2-2,ly));
+      const occluded=p.depth<=0&&d<R+sr*0.4;
+      return {sr,tw,th,x:lx,y:ly,occluded,visible:!occluded};
+    });
+    const accepted=[];
+    [...new Set([activeIdx,hoverIdx,3,2,1,0])].filter(i=>i>=0).forEach(i=>{
+      const L=labelInfos[i];
+      if(L.occluded){L.visible=false;return;}
+      const nearX=Math.max(L.x-L.tw/2,Math.min(cx,L.x+L.tw/2));
+      const nearY=Math.max(L.y-L.th/2,Math.min(cy,L.y+L.th/2));
+      const hitsPlanet=Math.hypot(cx-nearX,cy-nearY)<R+3;
+      const hitsLabel=accepted.some(A=>
+        Math.abs(A.x-L.x)<(A.tw+L.tw)/2+5&&Math.abs(A.y-L.y)<(A.th+L.th)/2+5);
+      if(hitsLabel||(hitsPlanet&&i!==activeIdx)){L.visible=false;return;}
+      accepted.push(L);
+    });
+    satDraw.forEach((p,i)=>{ if(p.depth<=0) drawSatellite(p,i,R,t,labelInfos[i]); });
+    drawPlanet(cx,cy,R,t);
+    rings.forEach((r,i)=>drawOrbitLine(cx,cy,r,ORB_DEFS[i].rgb,true));
+    satDraw.forEach((p,i)=>{ if(p.depth>0) drawSatellite(p,i,R,t,labelInfos[i]); });
+    /* DOM buttons follow satellites: 52px transparent targets.
+       While a satellite is behind the planet disc it is truly occluded,
+       so its button takes no pointer events until it emerges; keyboard
+       focus still lands and shows a visible focus ring. */
+    satDraw.forEach((p,i)=>{
+      const btn=orbitBtns[i]; if(!btn) return;
+      const x=Math.max(27,Math.min(OW-27,p.x-OX)), y=Math.max(27,Math.min(zoneH-27,p.y-OY));
+      btn.style.transform=`translate(${(x-26).toFixed(1)}px,${(y-26).toFixed(1)}px)`;
+      const occluded=p.depth<=0&&(p.x-cx)**2+(p.y-cy)**2<(R+6)*(R+6);
+      btn.style.pointerEvents=occluded?'none':'auto';
+      btn.dataset.occluded=occluded?'true':'false';
+      btn.style.zIndex=p.depth>0?5:3;
+    });
+  }
+  requestAnimationFrame(frame);
+}
 const _render=render;
 render=function(){_render(); if(current) setOrbitState(current.status);};
 render();
