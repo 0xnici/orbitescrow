@@ -4,7 +4,7 @@ Micro-work escrow for Indonesian creators, built on Stellar Soroban for
 Stellar Hacks: Full Orbit.
 
 **Live demo:** https://0xnici.github.io/orbitescrow/web/
-**Demo video (44 seconds):** https://youtu.be/O60qH5RbnpA
+**Demo video (54 seconds):** https://www.youtube.com/watch?v=EbW2dfagOEk
 **Submission:** https://dorahacks.io/build/55725
 
 ## Why this exists
