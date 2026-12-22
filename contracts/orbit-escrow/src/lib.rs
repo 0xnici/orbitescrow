@@ -245,4 +245,86 @@ mod test {
         assert!(client.try_get_escrow(&999).is_err());
         assert!(client.try_release(&999).is_err());
     }
+
+    #[test]
+    fn rejects_negative_amount_and_deadline_not_in_future() {
+        let (_env, client, payer, creator, token) = setup();
+        // Negative i128 amounts must never reach token.transfer.
+        assert!(client
+            .try_create_and_fund(&payer, &creator, &token, &-100, &2_000)
+            .is_err());
+        // Deadline equal to the current ledger timestamp (1_000) is not future.
+        assert!(client
+            .try_create_and_fund(&payer, &creator, &token, &100, &1_000)
+            .is_err());
+        assert_eq!(client.escrow_count(), 0);
+        assert_eq!(token::Client::new(&_env, &token).balance(&payer), 10_000);
+    }
+
+    #[test]
+    fn deadline_boundary_proof_ok_timeout_not_yet() {
+        let (env, client, payer, creator, token) = setup();
+        let proof = BytesN::from_array(&env, &[3u8; 32]);
+        let id = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
+        // Exactly at the deadline: proof is still accepted.
+        env.ledger().with_mut(|l| l.timestamp = 2_000);
+        client.submit_proof(&id, &proof);
+        assert_eq!(client.get_escrow(&id).status, Status::ProofSubmitted);
+        // Release after the deadline still works once proof is in.
+        env.ledger().with_mut(|l| l.timestamp = 9_999);
+        client.release(&id);
+        assert_eq!(token::Client::new(&env, &token).balance(&creator), 100);
+
+        // Exactly at the deadline: timeout refund is not yet available.
+        let other = client.create_and_fund(&payer, &creator, &token, &100, &20_000);
+        env.ledger().with_mut(|l| l.timestamp = 20_000);
+        assert!(client.try_claim_timeout_refund(&other).is_err());
+        env.ledger().with_mut(|l| l.timestamp = 20_001);
+        client.claim_timeout_refund(&other);
+        assert_eq!(client.get_escrow(&other).status, Status::Refunded);
+    }
+
+    #[test]
+    fn separate_escrows_have_independent_ids_and_funds() {
+        let (env, client, payer, creator, token) = setup();
+        let proof = BytesN::from_array(&env, &[5u8; 32]);
+        let a = client.create_and_fund(&payer, &creator, &token, &300, &2_000);
+        let b = client.create_and_fund(&payer, &creator, &token, &700, &2_000);
+        assert_ne!(a, b);
+        assert_eq!(client.escrow_count(), 2);
+        // Releasing one escrow must not touch the other escrow's funds.
+        client.submit_proof(&a, &proof);
+        client.release(&a);
+        assert_eq!(client.get_escrow(&b).status, Status::Funded);
+        assert_eq!(token::Client::new(&env, &token).balance(&creator), 300);
+        client.refund(&b);
+        assert_eq!(token::Client::new(&env, &token).balance(&payer), 9_700);
+    }
+
+    #[test]
+    fn auth_is_required_from_the_right_party() {
+        let (env, client, payer, creator, token) = setup();
+        let proof = BytesN::from_array(&env, &[11u8; 32]);
+
+        // create_and_fund authorizes the client who funds it.
+        let id = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
+        assert!(env.auths().iter().any(|(addr, _)| addr == &payer));
+
+        // submit_proof authorizes the creator stored in the escrow.
+        client.submit_proof(&id, &proof);
+        assert!(env.auths().iter().any(|(addr, _)| addr == &creator));
+
+        // release authorizes the client stored in the escrow.
+        client.release(&id);
+        assert!(env.auths().iter().any(|(addr, _)| addr == &payer));
+
+        // With no mocked auths at all, every privileged path must fail.
+        let id2 = client.create_and_fund(&payer, &creator, &token, &100, &2_000);
+        env.mock_auths(&[]);
+        assert!(client.try_submit_proof(&id2, &proof).is_err());
+        assert!(client.try_refund(&id2).is_err());
+        assert!(client
+            .try_create_and_fund(&payer, &creator, &token, &100, &2_000)
+            .is_err());
+    }
 }

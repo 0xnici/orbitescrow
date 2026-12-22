@@ -17,6 +17,24 @@ delivered work, and the client releases the payment. If no proof arrives
 before the deadline, anyone can trigger the refund back to the client, so
 funds never get stuck even if the client disappears.
 
+The starting wedge is Indonesian creators and freelancers paid by clients
+in other countries. Cross-border payment cost is the concrete pain:
+the World Bank Remittance Prices Worldwide data for Q3 2025 puts the
+average cost of sending US$200 to Indonesia at 5.13%, and the
+United States to Indonesia corridor at 5.71%
+(https://remittanceprices.worldbank.org/corridor/United-States/Indonesia?order=field_speed_actual&sort=asc).
+On Stellar, the minimum inclusion fee is 100 stroops, or 0.00001 XLM,
+per operation (Stellar developer docs:
+https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering).
+For a small job, that fee difference is the difference between a payment
+rail that fits micro-work and one that eats the job.
+
+This is also the Full Orbit idea: one complete orbit around a Stellar
+payment, Lock, Proof, Release, or Refund, with every state change
+authorized by the right party and verifiable on-chain. Indonesia is the
+wedge, not a wall. The protocol is open to any client and creator pair
+anywhere.
+
 ## Architecture
 
 - `contracts/orbit-escrow/src/lib.rs`: one Soroban contract. Five
@@ -65,7 +83,7 @@ stellar contract deploy \
 
 ## What is tested
 
-`cargo test` runs 4 tests, all passing:
+`cargo test` runs 8 tests, all passing:
 
 - `full_release_flow`: fund, proof, release, creator balance increases.
 - `refund_and_timeout_paths`: client refund before proof, timeout refund
@@ -74,6 +92,14 @@ stellar contract deploy \
   release before proof are all rejected.
 - `terminal_states_cannot_transition_again`: double release, refund after
   proof, proof after the deadline, and unknown escrow IDs are rejected.
+- `rejects_negative_amount_and_deadline_not_in_future`: negative amount
+  and a deadline that is not in the future are rejected, funds untouched.
+- `deadline_boundary_proof_ok_timeout_not_yet`: at the exact deadline,
+  proof is accepted and timeout refund is not; after it, timeout works.
+- `separate_escrows_have_independent_ids_and_funds`: two escrows keep
+  separate IDs and funds, releasing one does not touch the other.
+- `auth_is_required_from_the_right_party`: the authorized party is
+  proven per entry point, and privileged paths fail without auth.
 
 ## Testnet deployment (proof)
 
@@ -111,6 +137,14 @@ demo labels and the deployed testnet contract in the security section.
 
 ## Next steps
 
+Current limitations, stated plainly: escrows live in instance storage
+rather than per-escrow persistent storage, the token is accepted per
+call without an allowlist, and after proof the client can delay release
+because there is no auto-release yet. The planned fixes, in order:
+
+- Persistent storage per escrow with TTL extension on every touch.
+- Token allowlist so only approved assets can fund an escrow.
+- Auto-release after a review window once proof is submitted.
 - Wallet signing in the web UI so clients and creators transact from the
   browser instead of the labelled demo mode.
 - Stablecoin support (for example testnet USDC) next to native XLM.
